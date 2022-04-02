@@ -137,13 +137,16 @@ Show short caption description besides each info block.
     bkg_color_low_fuel
 Set low fuel color indicator, which changes widget background color when there is just 2 laps of fuel left.
 
+    fuel_unit
+2 unit types are available: `0` = liters, `1` = gallons.
+
 
 ## Gear
     layout
 2 layouts are available: `0` = horizontal layout, `1` = vertical layout.
 
     speed_unit
-3 speed units are available: `0` = KPH, `1` = MPH, `2` = m/s.
+3 unit types are available: `0` = KPH, `1` = MPH, `2` = m/s.
 
     speed_limiter_text
 Set custom pit speed limiter text which shows when speed limiter is engaged. 
@@ -182,6 +185,14 @@ This enables Force Feedback meter.
 
     ffb_clipping_color
 Set Force Feedback clipping color.
+
+
+## Pressure
+    pressure_unit
+3 unit types are available: `0` = kPa, `1` = psi, `2` = bar.
+
+    show_tyre_load
+This enables Tyre Load display.
 
 
 ## Relative
@@ -227,6 +238,9 @@ This enables scale marks on steering bar, which is set 90 degrees apart from eac
     color_swap_tyre, color_swap_brake
 Swap heat map color between font & background color.
 
+    temp_unit
+2 unit types are available: `0` = Celsius, `1` = Fahrenheit
+
 
 ## Timing
     layout
@@ -237,12 +251,10 @@ Swap heat map color between font & background color.
     layout
 4 layouts are available: `0` = vertical layout, `1` = vertical swapped, `2` = horizontal layout, `3` = horizontal swapped.
 
-    pressure_unit
-3 tyre pressure units: `0` = kPa, `1` = psi, `2` = bar.
-
 
 ## Weather
-No special setting.
+    temp_unit
+2 unit types are available: `0` = Celsius, `1` = Fahrenheit
 
 
 ## Wheel
