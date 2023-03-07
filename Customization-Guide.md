@@ -427,7 +427,7 @@ Set color for opponent vehicle that is laps ahead or behind player vehicle.
 Show center mark on radar.
 
     additional_vehicles_front, additional_vehicles_behind
-Set additional visible vehicles. The value is limited to a maximum of 9 additional vehicles for each front & behind setting. Default value is `4`.
+Set additional visible vehicles. Each value is limited to a maximum of 60 additional vehicles (for a total of 120 additional vehicles). Default value is `4`.
 
 
 ## Relative
@@ -481,8 +481,17 @@ Set custom tire compound index letter. One letter corresponds to one compound in
     show_pitstop_count
 Show each driver's pitstop count.
 
+    show_pit_request
+Show pit request color indicator on pitstop count column.
+
+    show_pit_timer
+Show pit timer on last laptime column.
+
+    pit_time_highlight_duration
+Set highlight duration for total amount time spent in pit after exit pit.
+
     additional_players_front, additional_players_behind
-Set additional players shown on relative list. The value is limited to a maximum of 3 additional players for each front & behind setting. Default value is `0`.
+Set additional players shown on relative list. Each value is limited to a maximum of 60 additional players (for a total of 120 additional players). Default value is `0`.
 
 
 ## Sectors
@@ -552,8 +561,17 @@ Set gap between each scale mark in degree. Default is `90` degree. Minimum value
 
 
 ## Stint
+    layout
+2 layouts are available: `0` = vertical layout, `1` = reversed vertical layout.
+
     tyre_compound_list
 Set custom tire compound index letter. One letter corresponds to one compound index.
+
+    stint_history_count
+Set the number of stint history display. Default is to show `2` most recent stints.
+
+    minimum_stint_threshold_minutes
+Set the minimum stint time threshold in minutes for updating stint history. This only affects ESC.
 
 
 ## Suspension
