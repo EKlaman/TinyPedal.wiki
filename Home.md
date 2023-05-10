@@ -8,6 +8,6 @@
 
 5. Click on overlay to drag around. Overlay can be Locked or Unlocked by clicking `Lock Overlay` from tray menu.
 
-6. Widgets can be Enabled or Disabled by accessing `Widgets` menu from tray menu.
+6. Widgets can be Enabled or Disabled by clicking `Config` from tray menu.
 
 7. To quit APP, `Right Click` on tray icon and select `Quit`.
