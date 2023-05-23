@@ -3,7 +3,7 @@ For windows platform, currently it is only possible to capture overlay by using 
 
 For Linux platform, it may require additional steps. Following solution is provided by srlemke from [this post](https://github.com/s-victor/TinyPedal/issues/25#issuecomment-1559275260):
 
-Install window border `mutter` or `xfwm4`, then run in terminal:  
+Install window manager `mutter` or `xfwm4`, then run in terminal:  
 `mutter --replace`  
 or  
 `xfwm4 --replace`  
