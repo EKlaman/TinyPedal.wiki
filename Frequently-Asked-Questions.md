@@ -11,4 +11,4 @@ Edit your tinypedal git checkout:
 vim Tinypedal/tinypedal/base.py
 
 And comment or set to False this line:
-self.setWindowFlag(Qt.X11BypassWindowManagerHint, True)```
+self.setWindowFlag(Qt.X11BypassWindowManagerHint, True)
