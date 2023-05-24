@@ -90,6 +90,13 @@ Minimize to tray when user clicks `X` close button.
 Remember last window position.
 
 
+## Compatibility
+Compatibility options are for solving platform-specific issues.
+
+    enable_bypass_window_manager
+Set `true` to bypass window manager on X11 system such as linux. This option may only be enabled if overlay widgets fail to stay on top of all windows. Also note that by enabling this option, OBS may not be able to capture overlay widgets in streaming. Default is `false`.
+
+
 ## Overlay
 Overlay options can be accessed from `Overlay` menu in main window, or from tray icon menu.
 
@@ -438,9 +445,6 @@ Set custom text for red lights.
 
     green_flag_text
 Set custom text for green flag. 
-
-    show_start_countdown
-Show race start countdown timer for standing-type start. 
 
 
 ## Force
