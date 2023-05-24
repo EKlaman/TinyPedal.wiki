@@ -8,8 +8,4 @@ Install window manager `mutter` or `xfwm4`, then run in terminal:
 or  
 `xfwm4 --replace`  
 
-Edit your tinypedal git checkout:  
-`vim Tinypedal/tinypedal/base.py`
-
-And comment or set to False this line:  
-`self.setWindowFlag(Qt.X11BypassWindowManagerHint, True)`
+Find `compatibility` section in preset JSON file, then set `enable_bypass_window_manager` value to `true`.
