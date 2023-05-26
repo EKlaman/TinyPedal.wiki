@@ -1,4 +1,4 @@
-# Customization Guide
+# User Guide
 Note: the guide is for version 2.0 or higher.
 
 TinyPedal offers a wide range of customization options for widget & module controls, as well as preset management, which can be accessed from main window. Manual editing is also possible via `JSON` setting file with text editor.
@@ -58,8 +58,11 @@ Set font size, increase or decrease font size will also apply to widget size. Va
     font_weight
 Acceptable value: `normal` or `bold`.
 
+    enable_auto_font_offset
+Automatically adjust font vertical offset based on font geometry for better vertical alignment, and sould give good result in most case. This option is enabled by default. Set `false` to disable.
+
     font_offset_vertical
-Set font vertical offset. Default value is `0`, which APP will automatically adjust vertical offset based on font geometry, and should work for most case. By manually setting negative value will offset font upward, and position value for downward.
+Manually set font vertical offset. Default value is `0`. Negative value will offset font upward, and position value for downward. This option only takes effect when `enable_auto_font_offset` is set to `false`.
 
     bar_padding
 Set widget edge padding value that multiplies & scales with `font_size`. Default is `0.2` for most widgets.
@@ -78,7 +81,7 @@ Set order of each info column(or row). Must keep index number unique to each col
 
 
 ## Application
-Application options can be accessed from `Config` menu in main window.
+Application options can be accessed from `Window` menu in main window.
 
     show_at_startup
 Show main window at startup, otherwise hides to tray icon.
@@ -91,7 +94,7 @@ Remember last window position.
 
 
 ## Compatibility
-Compatibility options are for solving platform-specific issues.
+Compatibility options can be accessed from `Config` menu in main window.
 
     enable_bypass_window_manager
 Set `true` to bypass window manager on X11 system such as linux. This option may only be enabled if overlay widgets fail to stay on top of all windows. Also note that by enabling this option, OBS may not be able to capture overlay widgets in streaming. Default is `false`.
@@ -130,6 +133,19 @@ Display units config dialog can be accessed from `Config` menu in main window.
 
     tyre_pressure_unit
 3 unit types are available: `"kPa"`, `"psi"`, `"bar"`.
+
+
+## Global Font Override
+Global font override config dialog can be accessed from `Config` menu in main window, which provides options to change font setting globally for all widgets.
+
+    Font Name
+Select a font name to replace `font_name` setting of all widgets. Default selection is `no change`, which no changes will be applied.
+
+    Font Size Addend
+Set a value that will be added (or subtracted if negative) to `font_size` value of all widgets. Default value is `0`, which no changes will be applied.
+
+    Font Weight
+Set font weight to replace `font_weight` setting of all widgets. Default selection is "no change", which no changes will be applied.
 
 
 ## Classes preset
