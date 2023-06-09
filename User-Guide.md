@@ -78,6 +78,9 @@ Show short caption description on widget.
     column_index
 Set order of each info column(or row). Must keep index number unique to each column, otherwise columns may overlap.
 
+    decimal_places
+Set amount decimal places to keep.
+
 
 ## Application
 Application options can be accessed from `Window` menu in main window.
@@ -181,13 +184,13 @@ To restore all heatmap settings back to default, just delete `heatmap.json` file
 ## User files
 TinyPedal generates & saves various user data in specific folders. To reset a data file, simply delete the file from corresponding folder.
 
-* Deltabest 
+* Deltabest  
     Deltabest data is stored as `CSV` format (.csv extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
 
-* Fuel delta
+* Fuel delta  
     Fuel delta data is stored as `CSV` format (.fuel extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
 
-* Track map
+* Track map  
     Track map is stored as `SVG` vector format (.svg extension) under `TinyPedal\trackmap` folder.
 
     The SVG vector map file contains two coordinate paths:
@@ -219,7 +222,7 @@ Set freeze duration (seconds) for max g force reading.
 Set amount samples for calculating max average g force.
 
     max_average_g_force_differece
-Set g force differece threshold for calculating max average g force. Default is `0.2` g.
+Set max average g force differece threshold which compares with the standard deviation calculated from max average g force samples. Default is `0.2` g.
 
 
 ## Fuel
@@ -272,9 +275,6 @@ Set freeze duration (seconds) for previous lap drained/regenerated battery charg
 
 
 ## Brake bias
-    decimal_places
-Set amount decimal places to keep.
-
     show_front_and_rear
 Show both front and rear bias. Default is `false`.
 
@@ -346,7 +346,10 @@ Show visualized delta bar.
 Set delta bar length & height in pixels.
 
     bar_display_range
-Set max display range (gain or loss) for delta bar, accepts decimal place.
+Set max display range (gain or loss) in seconds for delta bar, accepts decimal place. Default value is `2` seconds.
+
+    delta_display_range
+Set max display range (gain or loss) in seconds for delta reading, accepts decimal place. Default value is `99.999` seconds.
 
     show_animated_deltabest
 Deltabest display follows delta bar progress.
@@ -545,6 +548,39 @@ Set reference circle line width in pixels.
 
 
 ## Fuel
+    *start
+Starting fuel reading.
+
+    *remain
+Remaining fuel reading.
+
+    *refuel
+Estimated refueling reading, which is the total amount additional fuel required to finish race. Note, positive value indicates additional refueling and pit-stop would be required, while negative value indicates total extra fuel would left at the end of race and no extra pit-stop required.
+
+    *used
+Estimated fuel consumption reading, which is calculated from last-valid-lap fuel consumption and delta fuel consumption. Note, when vehicle is in garage stall, this reading only shows last-valid-lap fuel consumption without delta calculation.
+
+    *delta
+Estimated delta fuel consumption reading. Positive value indicates an increase in consumption, while negative indicates a decrease in consumption.
+
+    *end
+Estimated remaining fuel reading at the end of current stint before pit.
+
+    *laps
+Estimated laps reading that current fuel can last.
+
+    *mins
+Estimated minutes reading that current fuel can last.
+
+    *save
+One less pit stops target fuel consumption reading.
+
+    *pits
+Estimated number of pit stops that required to finish race. Any non-zero decimal places would be considered for an additional pit stop. Note: this value concerns only pit-stop that made at the end of a stint.
+
+    bar_width
+Set each column width, value in chars, such as 10 = 10 chars. Default value is `5`. Minimum width is limited to `3`.
+
     low_fuel_lap_threshold
 Set amount lap threshold to show low fuel indicator when total completable laps of remaining fuel is equal or less than this value. Default value is `2` laps before running out of fuel.
 
@@ -562,6 +598,9 @@ Show starting fuel level mark of current stint.
 
     starting_fuel_level_mark_width
 Set starting fuel level mark width in pixels.
+
+    caption_text
+Set custom caption text.
 
 
 ## Gear
@@ -813,9 +852,6 @@ Set vehicle name display width, value in chars, such as 10 = 10 chars.
     show_time_gap
 Show relative time gap between player and opponents. 
 
-    time_gap_decimal_places
-Set amount decimal places to keep.
-
     time_gap_width
 Set time gap display width, value is in chars, 5 = 5 chars wide.
 
@@ -942,9 +978,6 @@ Show time gap from none race session's best lap time of the same vehicle class.
 
     time_gap_leader_text
 Set text indicator for race leader in time gap column.
-
-    time_gap_decimal_places
-Set amount decimal places to keep.
 
     show_time_interval
 Show time interval between each closest driver in order.
