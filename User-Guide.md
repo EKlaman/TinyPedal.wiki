@@ -95,6 +95,28 @@ Minimize to tray when user clicks `X` close button.
 Remember last window position.
 
 
+## Shared Memory API
+Shared Memory API options can be accessed from `Config` menu in main window.
+
+    access_mode
+Set access mode for shared memory API. Mode value `0` uses copy access and additional data check to avoid data desync or interruption issues. Mode value `1` uses direct access, which may result data desync or interruption issues. Default mode is copy access.
+
+    rF2_process_id
+Set rF2 process ID string for accessing API from server. Currently this option is a placeholder, and should be left blank.
+
+    enable_active_state_override
+Set `true` to enable `active state` manual override.
+
+    active_state
+This option overrides local player on-track status check, and updates or stops overlay & data processing accordingly. Set `true` to activate state. Set `false` to deactivate state. This option works only when `enable_active_state_override` enabled.
+
+    enable_player_index_override
+Set `true` to enable `player index` manual override.
+
+    player_index
+Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to max number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
+
+
 ## Compatibility
 Compatibility options can be accessed from `Config` menu in main window.
 
@@ -245,9 +267,9 @@ Enable mapping module. This module records and processes track map data.
 Enable relative module. This module provides vehicle relative data.
 
 
-## Standings
-    module_standings
-Enable standings module. This module provides vehicle standings data.
+## Vehicles
+    module_vehicles
+Enable vehicles module. This module provides vehicles data.
 
 
 # Widgets
@@ -1069,7 +1091,10 @@ Show personal current estimated laptime.
 
 ## Track map
     show_background
-Show track map background.
+Show widget background.
+
+    show_map_background
+Show background of the inner map area. This option only works for circular type tracks.
 
     area_size
 Set area display size.
