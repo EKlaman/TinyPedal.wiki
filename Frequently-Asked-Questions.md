@@ -9,3 +9,8 @@ or
 `xfwm4 --replace`  
 
 Find `compatibility` section in preset JSON file, then set `enable_bypass_window_manager` value to `true`.
+
+#### How to display overlay in VR?
+TinyPedal does not natively support displaying overlay in VR.
+
+However there are some VR programs capable of projecting application windows into VR. One of the known program is `CrewChief`.
