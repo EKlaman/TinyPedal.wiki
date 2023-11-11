@@ -34,7 +34,7 @@ Also important to note, not every setting allows float point value that contains
 This checks whether a widget or module will be loaded at startup.
 
     update_interval
-This sets refresh rate for widget or module, value is in milliseconds. A value of `20` means refreshing every 20ms, which equals 50fps. Since most data from sharedmemory plugin is capped at 50fps, and most operation system has a roughtly 15ms minimum sleep time, setting value less than `10` will gain no benefit, and extreme low value could result significant increase of CPU usage.
+This sets refresh rate for widget or module, value is in milliseconds. A value of `20` means refreshing every 20ms, which equals 50fps. Since most data from sharedmemory plugin is capped at 50fps, and most operation system has a roughly 15ms minimum sleep time, setting value less than `10` has no benefit, and extreme low value may result significant increase of CPU usage.
 
     idle_update_interval
 This sets refresh rate for module while its idle for conserving resources.
@@ -58,7 +58,7 @@ Set font size, increase or decrease font size will also apply to widget size. Va
 Acceptable value: `normal` or `bold`.
 
     enable_auto_font_offset
-Automatically adjust font vertical offset based on font geometry for better vertical alignment, and sould give good result in most case. This option is enabled by default. Set `false` to disable.
+Automatically adjust font vertical offset based on font geometry for better vertical alignment, and should give good result in most case. This option is enabled by default. Set `false` to disable.
 
     font_offset_vertical
 Manually set font vertical offset. Default value is `0`. Negative value will offset font upward, and position value for downward. This option only takes effect when `enable_auto_font_offset` is set to `false`.
@@ -96,13 +96,16 @@ Remember last window position.
 
 
 ## Shared Memory API
-Shared Memory API options can be accessed from `Config` menu in main window.
+Shared Memory API options can be accessed from `Config` menu in main window. Some options may only be relevant to certain API.
+
+    api_name
+Set API name for accessing data from supported API.
 
     access_mode
-Set access mode for shared memory API. Mode value `0` uses copy access and additional data check to avoid data desync or interruption issues. Mode value `1` uses direct access, which may result data desync or interruption issues. Default mode is copy access.
+Set access mode for API. Mode value `0` uses copy access and additional data check to avoid data desync or interruption issues. Mode value `1` uses direct access, which may result data desync or interruption issues. Default mode is copy access.
 
-    rF2_process_id
-Set rF2 process ID string for accessing API from server. Currently this option is a placeholder, and should be left blank.
+    process_id
+Set process ID string for accessing API from server. Currently this option is only relevant to RF2.
 
     enable_active_state_override
 Set `true` to enable `active state` manual override.
@@ -131,6 +134,7 @@ Sets global background color for all widgets.
 
 Note, global background color will only be visible when `enable_translucent_background` option is disabled or translucent background is not supported. Some widgets with own background setting may override this option.
 
+
 ## Spectate mode
 Spectate mode can be accessed from `Spectate` tab in main window.
 
@@ -156,14 +160,14 @@ Check whether auto hide is enabled. This setting can be toggled from tray icon m
 ## Display Units
 Display units config dialog can be accessed from `Config` menu in main window.
 
-    elevation_unit
+    distance_unit
 2 unit types are available: `"Meter"`, `"Feet"`.
 
     fuel_unit
 2 unit types are available: `"Liter"`, `"Gallon"`.
 
     odometer_unit
-2 unit types are available: `"Kilometer"`, `"Mile"`, `"Meter"`.
+3 unit types are available: `"Kilometer"`, `"Mile"`, `"Meter"`.
 
     speed_unit
 3 unit types are available: `"KPH"`, `"MPH"`, `"m/s"`.
@@ -263,8 +267,8 @@ Set freeze duration (seconds) for max g force reading.
     max_average_g_force_samples
 Set amount samples for calculating max average g force. Minimum value is limited to `3`.
 
-    max_average_g_force_differece
-Set max average g force differece threshold which compares with the standard deviation calculated from max average g force samples. Default is `0.2` g.
+    max_average_g_force_difference
+Set max average g force difference threshold which compares with the standard deviation calculated from max average g force samples. Default is `0.2` g.
 
 
 ## Fuel
@@ -488,10 +492,10 @@ Set amount lap threshold to show low fuel indicator when total completable laps 
 Show speed limiter indicator.
 
     speed_limiter_text
-Set custom pit speed limiter text which shows when speed limiter is engaged. 
+Set custom pit speed limiter text which shows when speed limiter is engaged.
 
     show_yellow_flag
-Show yellow flag indicator and distance display which shows nearest yellow flag vehicle distance in meters.
+Show yellow flag indicator and distance display which shows nearest yellow flag vehicle distance.
 
     show_yellow_flag_for_race_only
 Only show yellow flag indicator during race session.
@@ -1011,7 +1015,7 @@ Show current system clock time.
 Set clock format string. To show seconds, add `%S`, such as `"%H:%M:%S %p"`. See [link](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) for full list of format codes.
 
     show_session_timer
-Show session timer, accuracy is limited by 200ms refresh rate of rF2 API.
+Show session timer, accuracy may be limited by specific sim API.
 
     show_lapnumber
 Show your current lap number & max laps (if available).
@@ -1024,6 +1028,9 @@ Show your current position against all drivers in a session.
 
 
 ## Speedometer
+    layout
+2 layouts are available: `0` = horizontal layout, `1` = vertical layout.
+
     show_speed
 Show current vehicle speed.
 
@@ -1176,6 +1183,53 @@ Show sector line mark.
 
     show_vehicle_standings
 Show vehicle standings info on map.
+
+
+## Trailing
+    display_width
+Set pedal trail plot display width in pixels.
+
+    display_height
+Set pedal trail plot display height in pixels.
+
+    display_margin
+Set pedal trail plot display margin (vertical relative to pedal) in pixels.
+
+    display_scale
+Set trail plot display scale. Default scale is `2`. Minimum scale is limited to `1`.
+
+    show_vertical_style
+Show pedal trail plot in vertical style.
+
+    show_inverted_pedal
+Invert pedal range display.
+
+    show_inverted_trailing
+Invert trail plot direction.
+
+    show_throttle
+Show throttle trail plot.
+
+    show_raw_throttle
+Show unfiltered throttle instead.
+
+    throttle_line_width
+Set throttle trailing line width in pixels.
+
+    throttle_line_style
+Set throttle trailing line style. `0` for solid line, `1` for dashed line.
+
+    show_reference_line
+Show reference line.
+
+    reference_line_*_style
+Set reference line vertical offset relative to pedal, value in percentage.
+
+    reference_line_*_style
+Set reference line style. `0` for solid line, `1` for dashed line.
+
+    reference_line_*_width
+Set reference line width in pixels. Set value to `0` to hide line.
 
 
 ## Tyre load
