@@ -1,4 +1,4 @@
-### Overlay does not appear while on track?
+### Overlay does not appear while on track in RF2?
 1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
 2. Make sure the plugin is enabled in game. In game `Settings` -> `Gameplay` page, find `Plugins` section and toggle on `rFactor2SharedMemoryMapPlugin64.dll`.
 3. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
