@@ -6,7 +6,7 @@
 ### How to capture overlay in OBS stream?
 For windows platform, currently it is only possible to capture overlay by using `Display Capture` to capture entire screen in OBS.
 
-For Linux platform, may need to toggle on `Enable Bypass Window Manager` option from main menu -> Compatibility dialog.
+For Linux platform, may need to turn off `Enable Bypass Window Manager` option from main menu -> Compatibility dialog.
 
 
 ### How to display overlay in VR?
