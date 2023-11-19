@@ -95,6 +95,37 @@ Minimize to tray when user clicks `X` close button.
 Remember last window position.
 
 
+## Overlay
+Overlay options can be accessed from `Overlay` menu in main window, or from tray icon menu.
+
+    fixed_position
+Check whether widget is locked at startup. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+
+    auto_hide
+Check whether auto hide is enabled. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+
+    enable_grid_move
+Enable grid-snap effect while moving widget for easy alignment and repositioning.
+
+
+## Compatibility
+Compatibility options can be accessed from `Config` menu in main window.
+
+    enable_bypass_window_manager
+Set `true` to bypass window manager on X11 system, such as linux. This option does not affect windows system. This option is enabled by default on linux. Note, while this option is enabled, OBS may not be able to capture overlay widgets in streaming on linux.
+
+    enable_translucent_background
+Set `false` to disable translucent background.
+
+    global_bkg_color
+Sets global background color for all widgets.
+
+Note, global background color will only be visible when `enable_translucent_background` option is disabled or translucent background is not supported. Some widgets with own background setting may override this option.
+
+    grid_move_size
+Set grid size for grid move, value in pixel. Default value is `8` pixel. Minimum value is limited to `1`.
+
+
 ## Shared Memory API
 Shared Memory API options can be accessed from `Config` menu in main window. Some options may only be relevant to certain API.
 
@@ -120,21 +151,6 @@ Set `true` to enable `player index` manual override.
 Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to max number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
 
 
-## Compatibility
-Compatibility options can be accessed from `Config` menu in main window.
-
-    enable_bypass_window_manager
-Set `true` to bypass window manager on X11 system such as linux. This option may only be enabled if overlay widgets fail to stay on top of all windows. Also note that by enabling this option, OBS may not be able to capture overlay widgets in streaming. Default is `false`.
-
-    enable_translucent_background
-Set `false` to disable translucent background.
-
-    global_bkg_color
-Sets global background color for all widgets.
-
-Note, global background color will only be visible when `enable_translucent_background` option is disabled or translucent background is not supported. Some widgets with own background setting may override this option.
-
-
 ## Spectate mode
 Spectate mode can be accessed from `Spectate` tab in main window.
 
@@ -145,16 +161,6 @@ While Spectate mode is enabled, `double-click` on a player name in the list to a
 Select `Anonymous` for unspecified player, which is equivalent to player index `-1` in JSON file.
 
 Click `Refresh` button to manually refresh player name list.
-
-
-## Overlay
-Overlay options can be accessed from `Overlay` menu in main window, or from tray icon menu.
-
-    fixed_position
-Check whether widget is locked at startup. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
-
-    auto_hide
-Check whether auto hide is enabled. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
 
 
 ## Display Units
@@ -226,8 +232,9 @@ In case of typo errors within `heatmap.json` file, the APP will automatically fa
 
 To restore all heatmap settings back to default, just delete `heatmap.json` file.
 
+
 ## User files
-TinyPedal generates & saves various user data in specific folders. To reset a data file, simply delete the file from corresponding folder.
+TinyPedal generates & saves various user data in specific folders. Data can be reset by accessing `Reset data` submenu from `Overlay` menu in main window; or, delete data file from corresponding folder.
 
 * Deltabest  
     Deltabest data is stored as `CSV` format (.csv extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
@@ -236,7 +243,7 @@ TinyPedal generates & saves various user data in specific folders. To reset a da
     Fuel delta data is stored as `CSV` format (.fuel extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
 
 * Track map  
-    Track map is stored as `SVG` vector format (.svg extension) under `TinyPedal\trackmap` folder.
+    Track map is stored as `SVG` vector image format (.svg extension) under `TinyPedal\trackmap` folder.
 
     The SVG vector map file contains two coordinate paths:
     * First is the global x,y position path, used for drawing track map.
@@ -302,6 +309,12 @@ Store last saved sector info string of current session, not recommended for manu
 ## Vehicles
     module_vehicles
 Enable vehicles module. This module provides vehicles data.
+
+    lap_difference_ahead_threshold
+Lap difference (percentage) threshold for tagging opponents as ahead. Default value is `0.9` lap.
+
+    lap_difference_behind_threshold
+Lap difference (percentage) threshold for tagging opponents as behind. Default value is `0.9` lap.
 
 
 # Widgets
@@ -522,7 +535,7 @@ Set custom text for red lights.
 Set custom text for green flag.
 
     show_traffic
-Show incoming on-track traffic indicator (time gap) while in pitlane or after pit-out.
+Show incoming on-track traffic indicator (time gap) while in pit lane or after pit-out.
 
     traffic_maximum_time_gap
 Set maximum time gap (seconds) of incoming on-track traffic.
@@ -731,6 +744,62 @@ Show flickering effects when RPM is above critical range and gear is lower than 
 Set speed/time threshold value for neutral gear color warning, which activates color warning when speed & time-in-neutral is higher than threshold. Speed unit in meters per second, default value is `28`. Time unit in seconds, default value is `0.3` seconds.
 
 
+## Heading
+    display_size
+Set widget size in pixels.
+
+    show_yaw_angle_reading
+Show yaw angle reading in degrees.
+
+    show_slip_angle_reading
+Show slip angle reading in degrees.
+
+    *_offset_x, *_offset_y
+Set reading text offset position (percentage), value range in `0.0` to `1.0`.
+
+    show_degree_sign
+Set `true` to show degree sign for yaw angle reading.
+
+    show_background
+Show background color.
+
+    show_circle_background
+Show circle background color.
+
+    show_yaw_line
+Show yaw line (vehicle heading).
+
+    show_direction_line
+Show vehicle's direction of travel line.
+
+    show_slip_angle_line
+Show slip angle (average of the front tyres) line.
+
+    *_line_head_scale
+Set line length scale from center to head, value range in `0.0` to `1.0`.
+
+    *_line_tail_scale
+Set line length scale from center to tail, value range in `0.0` to `1.0`.
+
+    *_line_width
+Set line width in pixels.
+
+    show_dot
+Show center dot.
+
+    show_center_mark
+Show center mark.
+
+    center_mark_length_scale
+Set center mark length scale, value range in `0.0` to `1.0`.
+
+    center_mark_style
+Set center mark line style. `0` for dashed line, `1` for solid line.
+
+    center_mark_width
+Set center mark line width in pixels.
+
+
 ## Instrument
     icon_size
 Set size of instrument icon in pixel. Minimum value is limited to `16`.
@@ -775,6 +844,50 @@ Set the number of lap time history display. Default is to show `10` most recent 
 
     show_empty_history
 Show empty lap time history. Default is `false`, which hides empty rows.
+
+
+## Navigation
+    display_size
+Set widget size in pixels.
+
+    view_radius
+Set viewable area by radius(unit meter). Default value is `500` meters. Minimum value is limited to `5`.
+
+    show_background
+Show background color.
+
+    show_fade_out
+Fade out view edge.
+
+    fade_in_radius, fade_out_radius
+Set fade in/out radius, value range in `0.0` to `1.0`.
+
+    map_width
+Set navigation map line width.
+
+    map_outline_width
+Set navigation map outline width.
+
+    show_start_line
+Show start line mark.
+
+    show_sector_line
+Show sector line mark.
+
+    show_vehicle_standings
+Show vehicle standings info on navigation map.
+
+    show_circle_vehicle_shape
+Set `True` to show vehicle in circle shape, set `False` for arrow shape.
+
+    vehicle_size
+Set vehicle size in pixels.
+
+    vehicle_offset
+Set vehicle vertical position offset (percentage) relative to display size, value range in `0.0` to `1.0`.
+
+    vehicle_outline_width
+Set vehicle outline width.
 
 
 ## P2P
@@ -840,10 +953,10 @@ Set the radar display area by radius(unit meter). Default value is `30` meters. 
 Set vehicle overall size (length & width), value in meters.
 
     vehicle_border_radius
-Set vehicle visual round border radius.
+Set vehicle round border radius.
 
     vehicle_outline_width
-Set vehicle visual outline width.
+Set vehicle outline width.
 
     show_background
 Show background color.
@@ -861,7 +974,7 @@ Show overlap indicator when there is nearby side by side vehicle.
 Set overlap detection range multiplier that scales with vehicle width.
 
     indicator_size_multiplier
-Set indicator visual size multiplier that scales with vehicle width.
+Set indicator size multiplier that scales with vehicle width.
 
     show_center_mark
 Show center mark on radar.
@@ -1182,7 +1295,7 @@ Show start line mark.
 Show sector line mark.
 
     show_vehicle_standings
-Show vehicle standings info on map.
+Show vehicle standings info on track map.
 
 
 ## Trailing
@@ -1213,11 +1326,11 @@ Show throttle trail plot.
     show_raw_throttle
 Show unfiltered throttle instead.
 
-    throttle_line_width
-Set throttle trailing line width in pixels.
+    *_line_width
+Set trailing line width in pixels.
 
-    throttle_line_style
-Set throttle trailing line style. `0` for solid line, `1` for dashed line.
+    *_line_style
+Set trailing line style. `0` for solid line, `1` for dashed line.
 
     show_reference_line
 Show reference line.
