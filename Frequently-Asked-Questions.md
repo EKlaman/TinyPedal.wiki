@@ -1,15 +1,26 @@
-### Overlay does not appear while on track in RF2?
-1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
-2. Make sure the plugin is enabled in game. In game `Settings` -> `Gameplay` page, find `Plugins` section and toggle on `rFactor2SharedMemoryMapPlugin64.dll`.
-3. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
+## General Questions
 
 ### How to capture overlay in OBS stream?
 For windows platform, currently it is only possible to capture overlay by using `Display Capture` to capture entire screen in OBS.
 
 For Linux platform, may need to turn off `Enable Bypass Window Manager` option from main menu -> Compatibility dialog.
 
-
 ### How to display overlay in VR?
 TinyPedal does not natively support displaying overlay in VR.
 
 However there are some VR programs capable of projecting application windows into VR. One of the known program is `CrewChief`.
+
+## rFactor 2 Questions
+
+### Overlay does not appear while on track?
+1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
+2. Make sure the plugin is enabled in game. In game `Settings` -> `Gameplay` page, find `Plugins` section and toggle on `rFactor2SharedMemoryMapPlugin64.dll`.
+3. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
+
+### Why some telemetry data is not displayed for some vehicle mods?
+Some vehicle mods have certain telemetry data output disabled in mod file, which the data is not accessible from game API, hence it is not possible to display the data.
+
+### Why track clock time is not synchronized with in-game clock in a Time-Scaled session?
+RF2 does not provide track clock time directly from API. While track clock time can be calculated from session's `start time` and `elapsed time` value, `elapsed time` value does not scale with game's session time-scale setting, and `time scale` info is not available from API. Thus it is not possible to synchronize time with in-game clock when in a time-scaled session.
+
+The only way to synchronize time is to manual set `Track Clock Time Scale` value in Cruise Widget to match game's session time-scale setting.
