@@ -525,6 +525,9 @@ Show turbo pressure.
     show_rpm
 Show engine RPM.
 
+    show_rpm_maximum
+shows maximum engine RPM (rev limit).
+
 
 ## Flag
 **This widget displays flags, pit state, warnings, start lights info.**
@@ -1428,9 +1431,6 @@ Set pedal plot display margin (vertical relative to pedal) in pixels.
 
     display_scale
 Set plot display scale. Default scale is `2`. Minimum scale is limited to `1`.
-
-    show_vertical_style
-Show pedal plot in vertical style.
 
     show_inverted_pedal
 Invert pedal range display.
