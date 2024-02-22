@@ -483,6 +483,31 @@ Show odometer that displays total driven distance of local player.
 This value holds the total distance(meters) that local player has driven. Accept manual editing.
 
 
+## Damage
+**This widget displays visualized vehicle damage info.**
+
+    display_margin
+Set display margin in pixels.
+
+    inner_gap
+Set body parts inner gap in pixels.
+
+    part_width
+Set body parts width in pixels.
+
+    parts_max_width, parts_max_height
+Set maximum body parts width, height in pixels.
+
+    show_background
+Show widget background.
+
+    show_integrity_reading
+Show vehicle body integrity reading in percentage.
+
+    show_inverted_integrity
+Invert vehicle body integrity reading.
+
+
 ## Deltabest
 **This widget displays deltabest info.**
 
@@ -1370,6 +1395,9 @@ Set text indicator for race leader in time gap column.
     show_time_interval
 Show time interval between each closest driver in order.
 
+    show_time_interval_from_same_class
+Show time interval from same class. This option only takes effect while `enable_multi_class_split_mode` is enabled.
+
     time_interval_leader_text
 Set text indicator for race leader in time interval column.
 
@@ -1385,6 +1413,9 @@ Set steering bar width & height in pixels.
 
     bar_edge_width
 Set left and right edge boundary width.
+
+    manual_steering_range
+Manually set steering display range in degrees. Set to `0` to read physical steering range from API. This option may be useful when steering range value is not provided by some vehicles.
 
     show_steering_angle
 Show steering angle text in degree.
