@@ -1,4 +1,4 @@
-**Note: following guide is for version 2.0 or higher.**
+**Note: following guide is updated to match latest released version.**
 
 TinyPedal offers a wide range of customization options for widget & module controls, which can be accessed from corresponding tabs in main window.
 
@@ -46,6 +46,35 @@ Any boolean type value (true or false) will only accept: `true`, which can be su
 Also important to note, not every setting allows float point value that contains decimal places. Usually if a number (default value) does not contain any decimal place, that means it only accepts `integer`. Make sure not to add any decimal place, otherwise error may occur.
 
 
+## Brands preset
+**Brands preset is used for displaying brand name that matches specific vehicle name.**
+
+Brands preset can be customized by accessing `Vehicle brand editor` from `Config` menu in main window. Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
+
+`brands.json` file will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
+
+To modify brands setting, open `Vehicle brand editor` and edit entries from each rows and columns. Each row represents a vehicle. First column is full vehicle name that must match in-game vehicle name. Second column is brand name.
+
+To import vehicle brand data, click `Import` button. Imported data will be appended on top of existing data, and same existing data will be updated with new name.
+
+    How to export vehicle brand data from game API:
+    1. Start game, then open following link in web browser:
+    localhost:6397/rest/sessions/getAllAvailableVehicles
+    2. Click "Save" button which saves vehicle data to JSON file.
+
+Note, the importing feature is experimental, and currently only tested with LMU. Maximum importing file size is limited to 512kb.
+
+To add new brand name, click `Add` button. Note, the editor can auto-detect and fill-in player's full vehicle name from current active session.
+
+To sort brand name in orders, click `Sort` button.
+
+To batch rename brand name, click `Rename` button.
+
+To remove a brand name, click `X` button of a row.
+
+To reset all brands setting to default, click `Reset` button; or manually delete `brands.json` file.
+
+
 ## Classes preset
 **Classes preset is used for displaying name & color that matches specific vehicle classes.**
 
@@ -55,9 +84,9 @@ Classes preset can be customized by accessing `Vehicle class editor` from `Confi
 
 To modify class setting, open `Vehicle class editor` and edit entries from each rows and columns. Each row represents a vehicle class. First column is full vehicle class name that must match in-game vehicle class name. Second column is abbreviation name. Third column is color (HEX code). Double-click on color to open color dialog.
 
-To add new class, click `Add Class` button. Note, the editor can auto-detect and fill-in full vehicle class name from current active session. It is recommended to join or start a session with corresponding vehicle before adding new class entries.
+To add new class, click `Add Class` button. Note, the editor can auto-detect and fill-in player's full vehicle class name from current active session.
 
-To remove a class, click `X` button of a class row.
+To remove a class, click `X` button of a row.
 
 To reset all classes setting to default, click `Reset` button; or manually delete `classes.json` file.
 
@@ -257,6 +286,9 @@ Set `true` to enable `player index` manual override.
 
     player_index
 Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to max number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
+
+    character_encoding
+Set character encoding for displaying text in correct encoding. Available encoding: `UTF-8`, `ISO-8859-1`. Default encoding is `UTF-8`, which works best in LMU game. Note, `UTF-8` may not work well for some Latin characters in RF2, try use "ISO-8859-1" instead.
 
 
 ## Units and symbols
@@ -680,6 +712,12 @@ Set maximum time gap (seconds) of incoming on-track traffic.
 
     traffic_pitout_duration
 Set traffic indicator extended duration (seconds) after pit-out.
+
+    show_pit_request
+Show pit request state.
+
+    show_finish_state
+Show finish or disqualify state.
 
 
 ## Force
@@ -1225,6 +1263,9 @@ Set drive name display width, value in chars, such as 10 = 10 chars.
     show_vehicle_name
 Show vehicle name.
 
+    show_vehicle_brand_as_name
+Show vehicle brand name instead of vehicle name. If brand name does not exist, vehicle name will be displayed instead.
+
     vehicle_name_uppercase
 Set vehicle name to uppercase.
 
@@ -1402,7 +1443,10 @@ Show time interval from same class. This option only takes effect while `enable_
 Set text indicator for race leader in time interval column.
 
     show_laptime
-For race session, this option shows driver's last lap time or pit timer if available. For other none race sessions, this option shows driver's session best lap time.
+Show driver's last lap time or pit timer if available. If `show_best_laptime` is not enabled, this option will show driver's session best lap time in none-race sessions.
+
+    show_best_laptime
+Show driver's session best lap time.
 
 
 ## Steering
@@ -1569,6 +1613,12 @@ Set `true` to show degree sign for each temperature value.
 
     leading_zero
 Set amount leading zeros for each temperature value. Default is `2`. Minimum value is limited to `1`.
+
+    show_rate_of_change
+Show carcass temeperature rate of change for a specific time interval.
+
+    rate_of_change_interval
+Set time interval (in seconds) for rate of change calculation. Default interval is `5` seconds. Minimum interval is limited to `1` second, maximum interval is limited to `60` seconds.
 
     show_tyre_compound
 Show tyre compound index (front/rear).
