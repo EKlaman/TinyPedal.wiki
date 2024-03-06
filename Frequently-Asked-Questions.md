@@ -13,7 +13,15 @@ However there are some VR programs capable of projecting application windows int
 ### Q: Track map is not shown in Track map Widget or Navigation Widget?
 Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by Mapping Module, make sure it is enabled.
 
-## rFactor 2
+
+## rFactor 2 & Le Mans Ultimate
+
+### Q: How to reduce FPS stuttering in game while using Windowed or Borderless mode?
+A common issue for using Windowed or Borderless mode is that frame rate would become unstable or stuttering.
+Here are a few tips that could help improve smoothness:
+* Turn on and set `maximum frame rate` in graphics card control panel. Limiting maximum frame rate is usually the most effective way to stabilize FPS. All you need is to set `maximum frame rate` value slightly higher than your current monitor refresh rate. For example, if your monitor refresh rate is 60hz, then set `maximum frame rate` to `70` would be enough.
+* Turn off `Fullscreen Optimizations` from game's executable file under windows 10 or 11.
+* Reduce `Post Effects` setting in game.
 
 ### Q: Overlay does not appear while on track?
 1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
