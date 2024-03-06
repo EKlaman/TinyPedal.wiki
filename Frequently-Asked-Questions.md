@@ -25,7 +25,9 @@ Here are a few tips that could help improve smoothness:
 
 ### Q: Overlay does not appear while on track?
 1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
-2. Make sure the plugin is enabled in game. In game `Settings` -> `Gameplay` page, find `Plugins` section and toggle on `rFactor2SharedMemoryMapPlugin64.dll`.
+2. Make sure the plugin is enabled in game.  
+For `rFactor 2`, in game `Settings` -> `Gameplay` page, find `Plugins` section and toggle on `rFactor2SharedMemoryMapPlugin64.dll`.  
+For `Le Mans Ultimate`, user may have to manually enable plugin by editing `CustomPluginVariables.JSON` file (set `" Enabled"` value to `1` ) under `Le Mans Ultimate\UserData\player` folder. After plugin enabled, must restart game to take effect.
 3. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
 ### Q: Why some telemetry data is not displayed for some vehicle mods?
