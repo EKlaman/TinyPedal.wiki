@@ -69,7 +69,7 @@ To import vehicle brand data, click `Import` button. Imported data will be appen
 
 Note: the importing feature is experimental. Maximum importing file size is limited to `5MB`.
 
-To add new brand name, click `Add` button. Note, the editor can auto-detect and fill-in player's full vehicle name from current active session.
+To add new brand name, click `Add` button. Note, the editor can auto-detect and fill-in all vehicle names found from current active session, existing data will not be changed.
 
 To sort brand name in orders, click `Sort` button.
 
@@ -89,7 +89,7 @@ Classes preset can be customized by accessing `Vehicle class editor` from `Confi
 
 To modify class setting, open `Vehicle class editor` and edit entries from each rows and columns. Each row represents a vehicle class. First column is full vehicle class name that must match in-game vehicle class name. Second column is abbreviation name. Third column is color (HEX code). Double-click on color to open color dialog.
 
-To add new class, click `Add Class` button. Note, the editor can auto-detect and fill-in player's full vehicle class name from current active session.
+To add new class, click `Add` button. Note, the editor can auto-detect and fill-in all vehicle classes found from current active session, existing data will not be changed.
 
 To remove a class, click `X` button of a row.
 
@@ -566,8 +566,11 @@ Invert vehicle body integrity reading.
     layout
 2 layouts are available: `0` = delta bar above deltabest text, `1` = delta bar below deltabest text.
 
-    color_swap
+    swap_style
 Swap time gain & loss color between font & background color.
+
+    deltabest_source
+Set lap time source for deltabest display. Available values are: `Best` = all time best lap time, `Session` = session best lap time, `Stint` = stint best lap time, `Last` = last lap time.
 
     show_delta_bar
 Show visualized delta bar.
@@ -595,7 +598,7 @@ Show deltabest against personal all time best lap time.
 Show deltabest against current personal session best lap time. Note: session deltabest will be reset upon changing session, or reload preset/restart APP.
 
     show_stint_deltabest
-Show deltabest against current personal stint best lap time. Note: stint deltabest will be reset upon entering pit.
+Show deltabest against current personal stint best lap time. Note: stint deltabest will be reset if vehicle stops in pit lane.
 
     show_deltalast
 Show delta against personal last lap time (deltalast). Note: deltalast will be reset upon ESC.
