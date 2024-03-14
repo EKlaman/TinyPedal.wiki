@@ -33,13 +33,13 @@ For `Le Mans Ultimate`, user may have to manually enable plugin by editing `Cust
 ### Q: Why some telemetry data is not displayed for some vehicle mods?
 Some vehicle mods have certain telemetry data output disabled in mod file, which the data is not accessible from game API, hence it is not possible to display the data.
 
-### Q: Why track clock time is not synchronized with in-game clock in a Time-Scaled session?
+### Q: Why track clock time from Cruise Widget is not synchronized with in-game clock in a Time-Scaled session?
 RF2 does not provide track clock time directly from API. While track clock time can be calculated from session's `start time` and `elapsed time` value, `elapsed time` value does not scale with game's session time-scale setting, and `time scale` info is not available from API. Thus it is not possible to synchronize time with in-game clock when in a time-scaled session.
 
 The only way to synchronize time is to manual set `Track Clock Time Scale` value in Cruise Widget to match game's session time-scale setting.
 
 ### Q: Why Damage Widget cannot show detached Front/Rear Wings or other loose parts?
-RF2 API only provides a generic detached-parts detection boolean value, which returns `True` if any parts were detached. It cannot tell which parts were lost. So in order to reduce confusion, detached parts display is not provided.
+RF2 API only provides a generic detached-parts detection boolean value, which returns `True` if any parts were detached. It cannot tell which parts were lost. So in order to avoid confusion, detached parts display is not provided.
 
-### Q: Why Damage Widget sometimes show slightly different damage than in-game HUD?
+### Q: Why Damage Widget sometimes show slightly different damage status than in-game HUD?
 This is normal behavior, the damage values reported by RF2 API are not 100% same as in-game HUD, which they sometimes report slightly different readings.
