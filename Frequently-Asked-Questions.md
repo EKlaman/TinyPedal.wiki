@@ -1,7 +1,7 @@
 ## General
 
 ### Q: Anti-virus detected malware in build files?
-Since v2.11.0, all released build files from [release page](https://github.com/s-victor/TinyPedal/releases) were automatically and remotely built, uploaded and released from [github action](https://github.com/s-victor/TinyPedal/actions), which there was no human or other intervention during the process, and building logs can be viewed from github action workflows. 
+Since v2.10.1, all released build files from [release page](https://github.com/s-victor/TinyPedal/releases) were automatically and remotely built, uploaded and released from [github action](https://github.com/s-victor/TinyPedal/actions), which there was no human or other intervention during the process, and building logs can be viewed from github action workflows. 
 
 Any virus reports for files built by [github action](https://github.com/s-victor/TinyPedal/actions) from [release page](https://github.com/s-victor/TinyPedal/releases) (with matching SHA256 sum) are false-positive. SHA256 hash sum can be found in release notes.
 
