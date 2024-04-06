@@ -1,5 +1,12 @@
 ## General
 
+### Q: Anti-virus detected malware in build files?
+Since v2.11.0, all released build files from [release page](https://github.com/s-victor/TinyPedal/releases) were automatically and remotely built, uploaded and released from [github action](https://github.com/s-victor/TinyPedal/actions), which there was no human or other intervention during the process, and building logs can be viewed from github action workflows. 
+
+Any virus reports for files built by [github action](https://github.com/s-victor/TinyPedal/actions) from [release page](https://github.com/s-victor/TinyPedal/releases) (with matching SHA256 sum) are false-positive. SHA256 hash sum can be found in release notes.
+
+Alternatively, see guide [run from source](https://github.com/s-victor/TinyPedal#run-from-source) or [build executable for windows](https://github.com/s-victor/TinyPedal#build-executable-for-windows) for running or building the app from source.
+
 ### Q: How to capture overlay in OBS stream?
 For windows platform, currently it is only possible to capture overlay by using `Display Capture` to capture entire screen in OBS.
 
