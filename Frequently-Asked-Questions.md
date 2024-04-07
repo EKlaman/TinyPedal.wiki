@@ -1,7 +1,7 @@
 ## General
 
 ### Q: Some anti-virus detected malware in build files, are the files safe to use?
-All build files currently available from [Releases page](https://github.com/s-victor/TinyPedal/releases) were built, uploaded and released using [github actions](https://github.com/s-victor/TinyPedal/actions), which the process is fully automated and no intervention. Additional `SHA256` hash sum for each build file was also auto-generated during the build process and included in release notes, and build log can be viewed from github actions `Workflows`. As long as the build files are downloaded from `Releases page` with matching `SHA256` hash sum, they are clean and safe to use.
+All build files currently available from [Releases page](https://github.com/s-victor/TinyPedal/releases) were remotely built from source code using automated [github actions](https://github.com/s-victor/TinyPedal/actions), which the entire `build > upload > release` process is fully automated and there is no intervention. Additional `SHA256` hash sum for each build file was also generated during the build process and included in release notes. Workflow configuration code is in `.github/workflows` directory in repository, and build log can be viewed from `Workflows` in [Actions](https://github.com/s-victor/TinyPedal/actions) page. As long as the build files are downloaded from [Releases page](https://github.com/s-victor/TinyPedal/releases) with matching `SHA256` hash sum, those files are clean and safe to use.
 
 Alternatively, the app can be `run` or `build` from `source code`. See [Run from source](https://github.com/s-victor/TinyPedal#run-from-source) or [Build executable for windows](https://github.com/s-victor/TinyPedal#build-executable-for-windows) for instructions.
 
