@@ -13,7 +13,7 @@ It works as following:
 `[Game API]` <---> `[Shared memory plugin]` ---> `[Shared memory]` <--- `[TinyPedal]`
 
 1. By enabling `Shared memory plugin` in game, `game API` sends data to `Shared memory plugin`.
-2. `Shared memory plugin` gets data from `game API`, then output processed data into `Shared memory` blocks.
+2. `Shared memory plugin` gets data from `game API`, then outputs API data into `Shared memory` blocks.
 3. TinyPedal reads data from `Shared memory` blocks, then displays data on screen.
 
 ### Q: How to capture overlay in OBS stream?
