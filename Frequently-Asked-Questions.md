@@ -5,6 +5,17 @@ All build files currently available from [Releases page](https://github.com/s-vi
 
 Alternatively, for those still hold doubts and worried about `false positive` reports, see [Run from source](https://github.com/s-victor/TinyPedal#run-from-source) or [Build executable for windows](https://github.com/s-victor/TinyPedal#build-executable-for-windows) for instructions on how to `run` or `build` the app from `source code`. 
 
+### Q: Can TinyPedal crash game or cause game to malfunction?
+No, TinyPedal cannot crash game or cause game to malfunction. TinyPedal only accesses (reads) shared memory data that output by shared memory plugin. TinyPedal does not directly interact with game.
+
+It works as following:
+
+`[Game API]` <---> `[Shared memory plugin]` ---> `[Shared memory]` <--- `[TinyPedal]`
+
+1. By enabling `Shared memory plugin` in game, `game API` sends data to `Shared memory plugin`.
+2. `Shared memory plugin` gets data from `game API`, then output processed data into `Shared memory` blocks.
+3. TinyPedal reads data from `Shared memory` blocks, then displays data on screen.
+
 ### Q: How to capture overlay in OBS stream?
 For windows platform, currently it is only possible to capture overlay by using `Display Capture` to capture entire screen in OBS.
 
