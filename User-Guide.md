@@ -183,19 +183,19 @@ Example usage: `python .\run.py --log-level=2` or `.\tinypedal.exe --log-level=2
 **These are the commonly used setting terms and keywords.**
 
     enable
-This checks whether a widget or module will be loaded at startup.
+Check whether a widget or module will be loaded at startup.
 
     update_interval
-This sets refresh rate for widget or module, value is in milliseconds. A value of `20` means refreshing every 20ms, which equals 50fps. Since most data from sharedmemory plugin is capped at 50fps, and most operation system has a roughly 15ms minimum sleep time, setting value less than `10` has no benefit, and extreme low value may result significant increase of CPU usage.
+Set refresh rate for widget or module in milliseconds. A value of `20` means refreshing every 20ms, which equals 50fps. Since most data from sharedmemory plugin is capped at 50fps, and most operation system has a roughly 15ms minimum sleep time, setting value less than `10` has no benefit, and extreme low value may result significant increase of CPU usage.
 
     idle_update_interval
-This sets refresh rate for module while its idle for conserving resources.
+Set refresh rate for module while idling for conserving resources.
 
     position_x, position_y
-Defines widget position on screen in pixels. Those values will be auto updated and saved.
+Define widget position on screen in pixels. Those values will be auto updated and saved.
 
     opacity
-By default, all widgets have a 90% opacity setting, which equals value `0.9`. Lower value adds more transparency to widget. Acceptable value range in `0.0` to `1.0`.
+Set opacity for entire widget. By default, all widgets have a 90% opacity setting, which equals value `0.9`. Lower value adds more transparency to widget. Acceptable value range in `0.0` to `1.0`. Note, opacity can also be set by adjusting alpha value in `color` options for individual elements.
 
     bar_gap, inner_gap
 Set gap (screen pixel) between elements in a widget, only accept integer, `1` = 1 pixel.
@@ -216,10 +216,10 @@ Automatically adjust font vertical offset based on font geometry for better vert
 Manually set font vertical offset. Default is `0`. Negative value will offset font upward, and position value for downward. This option only takes effect when `enable_auto_font_offset` is set to `false`.
 
     bar_padding
-Set widget edge padding value that multiplies & scales with `font_size`. Default is `0.2` for most widgets.
+Set widget edge padding value that multiplies & scales with `font_size`. Default is `0.2` for most widgets. Increase padding value will further increase each element width in widget.
 
     color
-Set color in hexadecimal color codes with alpha channel support (optional and can be omitted). The color code format starts with `#`, then follows by two-digit hexadecimal numbers for each channel in the order of alpha, red, green, blue. User can select a new color without manual editing, by double-clicking on color entry box in `Config` dialog.
+Set color in hexadecimal color codes with alpha value (opacity). The color code format starts with `#`, then follows by two-digit hexadecimal numbers for each channel in the order of `alpha`, `red`, `green`, `blue`. Note, `alpha` is optional and can be omitted. User can select a new color without manual editing, by double-clicking on color entry box in `Config` dialog.
 
     prefix
 Set prefix text that displayed beside corresponding data. Set to `""` to hide prefix text.
@@ -279,6 +279,9 @@ Note, global background color will only be visible when `enable_translucent_back
 
     grid_move_size
 Set grid size for grid move, value in pixel. Default is `8` pixel. Minimum value is limited to `1`.
+
+    minimum_update_interval
+Set minimum refresh rate limit for widget and module in milliseconds. This option is used for preventing extremely low refresh rate that may cause performance issues in case user incorrectly sets `update_interval` and `idle_update_interval` values. Default value is `10`, and should not be modified.
 
 
 ## Shared memory API
@@ -544,7 +547,7 @@ Show electric boost motor activation timer.
 Set percentage threshold for low battery charge warning indicator.
 
     freeze_duration
-Set freeze duration (seconds) for previous lap drained/regenerated battery charge display. Default is `10` seconds.
+Set freeze duration (seconds) for displaying previous lap total drained/regenerated battery charge after crossing finish line. Value range in `0` to `30` seconds. Default is `10` seconds.
 
 
 ## Brake bias
@@ -605,7 +608,7 @@ Set amount leading zeros for each temperature value. Default is `2`. Minimum val
 Show average brake temperature calculated from a full lap.
 
     highlight_duration
-Set duration (seconds) for highlighting average brake temperature from previous lap after crossing start/finish line. Default is `5` seconds.
+Set duration (seconds) for highlighting average brake temperature from previous lap after crossing finish line. Default is `5` seconds.
 
 
 ## Cruise
@@ -681,6 +684,9 @@ Set max display range (gain or loss) in seconds for delta bar, accepts decimal p
 
     delta_display_range
 Set max display range (gain or loss) in seconds for delta reading, accepts decimal place. Default is `99.999` seconds.
+
+    freeze_duration
+Set freeze duration (seconds) for displaying previous lap time difference against best lap time source after crossing finish line. Value range in `0` to `30` seconds. Default is `3` seconds. Set to `0` to disable.
 
     show_animated_deltabest
 Deltabest display follows delta bar progress.
@@ -1468,14 +1474,11 @@ Set custom time interval color of opponent ahead and behind.
     layout
 2 layouts are available: `0` = target & current sectors above deltabest sectors, `1` = deltabest sectors above target & current sectors.
 
-    target_time_mode
-Set mode for accumulated target sector time. Set `0` to show theoretical best sector time from session best sectors. Set `1` to show sector time from personal best lap time.
+    target_laptime
+Set target laptime for display target reference lap and sector time. Set `Theoretical` to show theoretical best sector time from session best sectors. Set `Personal` to show sector time from personal best lap time.
 
     freeze_duration
-Set freeze duration (seconds) for previous sector time display. Default is `5` seconds.
-
-    always_show_laptime_gap
-Set `true` to always show sector/lap time gap bar. Set `false` to show only in freeze duration.
+Set freeze duration (seconds) for displaying previous sector time. Default is `5` seconds.
 
 
 ## Session
@@ -1831,7 +1834,7 @@ Show total tyre wear difference of previous lap.
 Show tyre wear difference of current lap that constantly updated.
 
     freeze_duration
-Set freeze duration (seconds) for previous lap tyre wear info if `show_live_wear_difference` is enabled.
+Set freeze duration (seconds) for displaying previous lap tyre wear if `show_live_wear_difference` is enabled. Value range in `0` to `30` seconds. Default is `10` seconds.
 
     show_lifespan_laps
 Show estimated tyre lifespan in laps.
