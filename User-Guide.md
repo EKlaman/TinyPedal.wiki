@@ -53,19 +53,21 @@ Brands preset can be customized by accessing `Vehicle brand editor` from `Tools`
 
 To modify brands setting, open `Vehicle brand editor` and edit entries from each rows and columns. Each row represents a vehicle. First column is full vehicle name that must match in-game vehicle name. Second column is brand name.
 
-To import vehicle brand data, click `Import` button. Imported data will be appended on top of existing data, and existing data will not be changed.
+To import vehicle brand data from `Rest API`, click `Import from` menu, and select either `RF2 Rest API` or `LMU Rest API`. Note, game must be running in order to import from `Rest API`. Newly imported data will be appended on top of existing data, existing data will not be changed.
 
-    How to export vehicle brand data from RF2 API:
+Alternatively, to import vehicle brand data from vehicle `JSON` file, click `Import from` menu, and select `JSON file`.
+
+    How to manually export vehicle brand data from RF2 Rest API:
     1. Start RF2, then open following link in web browser:
     localhost:5397/rest/race/car
     2. Click "Save" button which saves vehicle data to JSON file.
 
-    How to export vehicle brand data from LMU API:
+    How to manually export vehicle brand data from LMU Rest API:
     1. Start LMU, then open following link in web browser:
     localhost:6397/rest/sessions/getAllAvailableVehicles
     2. Click "Save" button which saves vehicle data to JSON file.
 
-Note: the importing feature is experimental. Maximum importing file size is limited to `5MB`.
+    Note: importing feature is experimental. Maximum acceptable JSON file size is limited to "5MB".
 
 To add new brand name, click `Add` button. Note, the editor can auto-detect and fill-in all vehicle names found from current active session, existing data will not be changed.
 
@@ -130,6 +132,10 @@ TinyPedal generates & saves user session data in specific folders. Session data 
 
 ## Deltabest
 Deltabest data is stored as `CSV` format (.csv extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
+
+
+## Energy delta
+Energy delta data is stored as `CSV` format (.energy extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
 
 
 ## Fuel delta
@@ -371,27 +377,33 @@ Click `Refresh` button to manually refresh player name list.
 ## Fuel calculator
 **Fuel calculator can be accessed from `Tools` menu in main window.**
 
-On the left side is calculation panel, which handles fuel usage calculation and results display.
+On the left side is calculation panel, which handles `fuel` and `virtual energy` usage calculation and results display.
 
-Fuel value and unit symbol depend on `Fuel Unit` setting from `Units and symbols` config dialog, `L` = liter, `gal` = gallon.
+Fuel value and unit symbol depend on `Fuel Unit` setting from `Units and symbols` config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage.
 
-On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `remaining fuel` data from recent sessions.
-Invalid lap time or fuel consumption data is highlighted in red.
+On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption` data from recent sessions.
+Invalid lap time or consumption data is highlighted in red.
 
 Click `Reload` button to reload history table and automatically fill in last data to calculator.
 
-Select any `lap time` or `fuel consumption` values and click `Add selected data` button to send value to calculator.
+Select any `lap time` or `consumption` values and click `Add selected data` button to send value to calculator.
 
 Select multiple values from same column and click `Add selected data` button to calculate average reading of selected values and send to calculator.
 
     Lap time
-Set lap time in `minutes` : `seconds` : `milliseconds` format.
+Set lap time in `minutes` : `seconds` : `milliseconds` format. Values are automatically carried over between spin boxes when exceeded min or max value range.
 
     Tank capacity
 Set vehicle fuel tank capacity.
 
     Fuel consumption
 Set fuel consumption per lap.
+
+    Energy consumption
+Set energy consumption per lap.
+
+    Fuel ratio
+Show fuel ratio between fuel and energy consumption.
 
     Race minutes
 Set race length in minutes for time-based race. Note, option is disabled if `Race laps` is set.
@@ -405,29 +417,29 @@ Set number of formation or rolling start laps.
     Average pit seconds
 Set average pit stop time in seconds.
 
-    Total race fuel
-Show total required fuel to finish race. First value is raw reading with decimal places, second value behind `≈` sign is rounded up integer reading.
+    Total race fuel, Total race energy
+Show total required fuel or energy to finish race. First value is raw reading with decimal places, second value behind `≈` sign is rounded up integer reading.
 
-    End stint fuel
-Show remaining fuel at the end of stint or race.
+    End stint fuel, End stint energy
+Show remaining fuel or energy at the end of stint or race.
 
     Total Pit stops
 Show total number of pit stops required to finish race. First value is raw reading with decimal places, second value behind `≈` sign is rounded up integer reading. Note, sometimes when `Average pit seconds` is set to longer duration, ceiling integer reading may be rounded up `2` units higher than raw reading, this is not an error. For example, it may show `5.978 ≈ 7` instead of `5.978 ≈ 6`, this is because when calculating from `6` pit stops, due to less amount time spent in pit stop compare to `7`, more fuel is required per pit stop which would exceed tank capacity, hence calculator adds 1 more pit stop.
 
     One less pit stop
-Show fuel consumption in order to make one less pit stop.
+Show theoretical fuel or energy consumption in order to make one less pit stop.
 
     Total laps
-Show total laps can run based on `Total race fuel` value.
+Show total laps can run based on `Total race fuel` or `Total race energy` value.
 
     Total minutes
-Show total minutes can run based on `Total race fuel` value.
+Show total minutes can run based on `Total race fuel` or `Total race energy` value.
 
-    Starting fuel
-Set starting fuel. This value is only used for calculating `Average refueling` per pit stop. Maximum value cannot exceed `Tank capacity`. If value is set to `0`, `Tank capacity` value will be used as starting fuel for `Average refueling` calculation.
+    Starting fuel, Starting energy
+Set starting fuel or energy. This value is only used for calculating `Average refueling` or `Average replenishing` per pit stop. Maximum value cannot exceed `Tank capacity` for fuel, or `100%` for energy. If value is set to `0`, `Tank capacity` value will be used as starting fuel for `Average refueling` calculation.
 
-    Average refueling
-Show average refueling per pit stop, and display warning color if value exceeds `Tank capacity`.
+    Average refueling, Average replenishing
+Show average refueling or replenishing per pit stop, and display warning color if value exceeds `Tank capacity` (fuel) or `100%` (energy).
 
 
 # Modules
@@ -439,6 +451,13 @@ Modules provide important data that updated in real-time for other widgets. Widg
 
     module_delta
 Enable delta module.
+
+
+## Energy
+**This module provides vehicle virtual energy usage data.**
+
+    module_energy
+Enable energy module.
 
 
 ## Force
@@ -494,11 +513,11 @@ Enable mapping module.
 Enable relative module.
 
 
-## Rest API
+## RestAPI
 **This module connects to game's Rest API for accessing additional data that is not available through Sharedmemory API.**
 
-    module_rest_api
-Enable Rest API module.
+    module_restapi
+Enable RestAPI module.
 
     url_host*
 Set RF2 or LMU Rest API host address. Default is `localhost`.
@@ -507,7 +526,7 @@ Set RF2 or LMU Rest API host address. Default is `localhost`.
 Set port for host address. The port value for RF2 is `5397`, and `6397` for LMU.
 
     connection_timeout
-Set connection timeout duration in seconds. Default is `1` second.
+Set connection timeout duration in seconds. Value range in `0.1` to `10`. Default is `1` second.
 
     connection_retry
 Set number of attempts to retry connection. Value range in `0` to `10`. Default is `3` retries.
@@ -643,7 +662,7 @@ Set duration (seconds) for highlighting average brake temperature from previous 
 Show current in-game clock time of the circuit.
 
     track_clock_time_scale
-Set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if Rest API module is disabled or Rest API data is not available.
+Set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if RestAPI module is disabled or Rest API data is not available.
 
     track_clock_format
 Set track clock format string. To show seconds, add `%S`, such as `%H:%M:%S %p`. See [link](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) for full list of format codes.
@@ -876,13 +895,13 @@ Set custom pit closed text.
 Set color indicator on pit timer when pit lane is closed.
 
     show_low_fuel
-Show low fuel indicator when fuel level is below certain amount value.
+Show low fuel (or low virtual energy if available) indicator when below certain amount value. Only one indicator will be displayed for low fuel (LF) or low virtual energy (LE), depends on which one would deplete sooner.
 
     show_low_fuel_for_race_only
 Only show low fuel indicator during race session.
 
     low_fuel_volume_threshold
-Set fuel volume threshold to show low fuel indicator when total amount of remaining fuel is equal or less than this value. This value takes consideration from `fuel_unit` setting of Fuel Widget. For example, if `fuel_unit` is set to gallon, then this value should also be set using gallon unit. The purpose of this setting is to limit low fuel warning when racing on lengthy tracks, where fuel tank may only hold for a lap or two. Default is `20`.
+Set fuel volume threshold (in Liter) to show low fuel indicator when total amount of remaining fuel is equal or less than this value. This setting is used to limit low fuel warning when racing on lengthy tracks, where fuel tank may only hold for a lap or two. Default is `20` Liter.
 
     low_fuel_lap_threshold
 Set amount lap threshold to show low fuel indicator when total completable laps of remaining fuel is equal or less than this value. Default is `2` laps before running out of fuel.
@@ -1103,6 +1122,9 @@ Set fuel level mark width in pixels.
     caption_text
 Set custom caption text.
 
+    swap_upper_caption, swap_lower_caption
+Swap caption row position.
+
 
 ## Gear
 **This widget displays gear, RPM, speed, battery info.**
@@ -1250,6 +1272,9 @@ Set percentage threshold for triggering wheel slip warning. `0.1` means 10% of t
 
     lap_time_history_count
 Set the number of lap time history display. Default is to show `10` most recent lap times.
+
+    show_virtual_energy_if_available
+Show virtual energy consumption instead of fuel consumption if available. This option is enabled by default.
 
     show_empty_history
 Show empty lap time history. Default is `false`, which hides empty rows.
@@ -1430,7 +1455,7 @@ Set distance circle line width in pixels.
 Auto hides radar display when no nearby vehicles.
 
     auto_hide_in_private_qualifying
-Auto hides radar in private qualifying session, requires both `auto_hide` and `Rest API Module` enabled.
+Auto hides radar in private qualifying session, requires both `auto_hide` and `RestAPI Module` enabled.
 
     auto_hide_time_threshold
 Set amount time(unit second) before triggering auto hide. Default is `1` second.
@@ -1715,6 +1740,9 @@ Set gap between each scale mark in degree. Default is `90` degree. Minimum value
     stint_history_count
 Set the number of stint history display. Default is to show `2` most recent stints.
 
+    show_virtual_energy_if_available
+Show virtual energy consumption instead of fuel consumption if available. This option is enabled by default.
+
     show_empty_history
 Show empty stint history. Default is `false`, which hides empty rows.
 
@@ -1951,6 +1979,13 @@ Set warning threshold for estimated tyre lifespan in laps. Default is `5` laps.
 
     warning_threshold_minutes
 Set warning threshold for estimated tyre lifespan in minutes. Default is `5` laps.
+
+
+## Virtual energy
+**This widget displays virtual energy usage info. Most options are inherited from fuel widget, with some additions noted below.**
+
+    *ratio
+Show fuel ratio between estimated fuel and energy consumption, which can help balance fuel and energy usage, as well as providing refueling reference for adjusting pitstop `Fuel ratio` during race.
 
 
 ## Weather
