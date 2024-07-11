@@ -142,6 +142,10 @@ Energy delta data is stored as `CSV` format (.energy extension) under `TinyPedal
 Fuel delta data is stored as `CSV` format (.fuel extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
 
 
+## Sector best
+Sector best data is stored as `CSV` format (.sector extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
+
+
 ## Track map
 Track map is stored as `SVG` vector image format (.svg extension) under `TinyPedal\trackmap` folder.
 
@@ -381,14 +385,14 @@ On the left side is calculation panel, which handles `fuel` and `virtual energy`
 
 Fuel value and unit symbol depend on `Fuel Unit` setting from `Units and symbols` config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage.
 
-On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption` data from recent sessions.
+On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption`, `battery drain`, `battery regen` data from recent sessions.
 Invalid lap time or consumption data is highlighted in red.
 
 Click `Reload` button to reload history table and automatically fill in last data to calculator.
 
-Select any `lap time` or `consumption` values and click `Add selected data` button to send value to calculator.
+Select any `lap time` or `consumption` values from history table and click `Add selected data` button to send value to calculator.
 
-Select multiple values from same column and click `Add selected data` button to calculate average reading of selected values and send to calculator.
+Select multiple values from history table and click `Add selected data` button to calculate average reading of selected values and send to calculator.
 
     Lap time
 Set lap time in `minutes` : `seconds` : `milliseconds` format. Values are automatically carried over between spin boxes when exceeded min or max value range.
@@ -526,7 +530,7 @@ Set RF2 or LMU Rest API host address. Default is `localhost`.
 Set port for host address. The port value for RF2 is `5397`, and `6397` for LMU.
 
     connection_timeout
-Set connection timeout duration in seconds. Value range in `0.1` to `10`. Default is `1` second.
+Set connection timeout duration in seconds. Value range in `0.5` to `10`. Default is `1` second.
 
     connection_retry
 Set number of attempts to retry connection. Value range in `0` to `10`. Default is `3` retries.
@@ -541,8 +545,8 @@ Set time delay in seconds to retry connection. Value range in `0` to `60`. Defau
     module_sectors
 Enable sectors module.
 
-    sector_info
-Store last saved sector info string of current session, not for manual editing.
+    enable_all_time_best_sectors
+Calculate sectors timing based on all time best sectors and affects `Sectors Widget` display. This option is enabled by default. Set `false` to calculate sectors timing from current session only. Note, both session best and all time best sectors data are saved no matter the setting.
 
 
 ## Vehicles
@@ -1360,6 +1364,12 @@ Set maximum P2P activation time per lap, unit in seconds.
 ## Pedal
 **This widget displays pedal input and force feedback info.**
 
+    show_readings
+Show pedal input and force feedback readings. Note, while `show_*_filtered` option is enabled, only the highest reading between filtered & raw input is displayed.
+
+    readings_offset
+Set reading text offset position (percentage), value range in `0.0` to `1.0`.
+
     enable_horizontal_style
 Show pedal bar in horizontal style.
 
@@ -2005,6 +2015,22 @@ Show rain percentage.
 
     show_wetness
 Show surface condition, minimum, maximum, and average wetness.
+
+
+## Weather forecast
+**This widget displays weather forecast info.**
+
+    show_estimated_time
+Show estimated time reading for upcoming weather. Note, estimated time reading only works in time-based race. Other race type such as lap-based race shows `n/a` instead.
+
+    show_ambient_temperature
+Show estimated ambient temperature reading for upcoming weather.
+
+    show_rain_chance_bar
+Show visualized rain chance bar reading for upcoming weather.
+
+    show_unavailable_data
+Show columns with unavailable weather data. Set `False` to auto hide columns with unavailable data. Note, auto hide only works for time-based race.
 
 
 ## Wheel alignment
