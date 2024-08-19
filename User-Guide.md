@@ -171,19 +171,31 @@ How to prepare brand logo image:
 # Command line arguments
 **Command line arguments can be passed to script or executable to enable additional features.**
 
-    --log-level
-Set logging output level. Supported values are:
-  * `--log-level=0` outputs only warning or error log to `console`.
-  * `--log-level=1` outputs all log to `console`.
-  * `--log-level=2` = outputs all log to both `console` and `tinypedal.log` file.
+    -h, --help
+List all available command line arguments.
 
-Log file location:
+Usage: `python .\run.py -h` or `.\tinypedal.exe --help`
+
+    -l, --log-level
+Set logging output level. Supported values are:
+  * `--log-level 0` outputs only warning or error log to `console`.
+  * `--log-level 1` outputs all log to `console`.
+  * `--log-level 2` outputs all log to both `console` and `tinypedal.log` file.
+
+Log location:
   * On windows, `tinypedal.log` is located under APP root folder.
   * On linux, `tinypedal.log` is located under `/home/.config/TinyPedal/` folder.
 
 Default logging output level is set on `1` if argument is not set.
 
-Example usage: `python .\run.py --log-level=2` or `.\tinypedal.exe --log-level=2`
+Usage: `python .\run.py -l 2` or `.\tinypedal.exe --log-level 2`
+
+    -s, --single-instance
+Set running mode. `0` allows running multiple instances (copies) of TinyPedal. `1` allows only single instance (default).
+
+To run multiple copies of TinyPedal at same time: `python .\run.py -s 0` or `.\tinypedal.exe --single-instance 0`
+
+Single instance mode saves `pid.log` file in the same folder as `tinypedal.log`, which is used for instance identification.
 
 
 # General options
@@ -302,6 +314,11 @@ Set maximum retry attempts for preset saving. Default value is `10`. Minimum val
 
     api_name
 Set API name for accessing data from supported API.
+
+| API name | Requirement |
+|:-:|---|
+| rFactor 2 | Requires `rF2 Shared Memory Map Plugin` to work. |
+| Le Mans Ultimate | Currently a placehoder, the underlying code uses the same RF2 API which requires `rF2 Shared Memory Map Plugin` to work. |
 
     access_mode
 Set access mode for API. Mode value `0` uses copy access and additional data check to avoid data desynchronized or interruption issues. Mode value `1` uses direct access, which may result data desynchronized or interruption issues. Default mode is copy access.
