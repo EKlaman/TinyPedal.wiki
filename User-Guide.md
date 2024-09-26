@@ -2,13 +2,30 @@
 
 TinyPedal offers a wide range of customization options for widget & module controls, which can be accessed from corresponding tabs in main window.
 
+# Global user configuration
+TinyPedal stores global user configuration in `config.json` file, which is used for none-preset specific options.
+* For Windows, `config.json` is stored under `username\AppData\Roaming\TinyPedal` folder.
+* For Linux, `config.json` is stored under `home/username/.config/TinyPedal` folder.
+
+Available settings:  
+* `Application`, can be accessed from `Config` menu in main window, see `Application` section for details.
+* `Compatibility`, can be accessed from `Config` menu in main window, see `Compatibility` section for details.
+* `User path`, can be accessed from `Config` menu in main window, see `User path` section for details.
+* `Auto load preset`, can be accessed from `Preset` tab in main window, see `Preset management` section for details.
+
 
 # Preset management
 TinyPedal stores all customization options in `JSON` format preset files, and can be managed from `Preset` tab in main window.
 
-All `JSON` preset files are located in `TinyPedal\settings` folder. Those `JSON` files can also be manually edited with text editor.
+All user preset files, by default, are located in `TinyPedal\settings` folder. Those `JSON` files can also be manually edited with text editor.
 
 `Right-Click` on a preset name in `Preset` tab opens up a context menu that provides additional preset file management options:
+
+* Set primary for *  
+    Add `primary sim` tag to selected preset, which will be auto loaded by `Auto load preset` system. Note, a single preset can have tags from multiple games.
+
+* Clear primary tag  
+    Clear all tags from selected preset.
 
 * Duplicate  
     Duplicate selected preset with a new name.
@@ -21,7 +38,7 @@ All `JSON` preset files are located in `TinyPedal\settings` folder. Those `JSON`
 
 
 ## Saving JSON file
-TinyPedal automatically saves setting when user makes changes to widget position, or has toggled widget visibility, auto-hide, overlay-lock, etc. Changes will only take effect after `Reload` preset, or clicked `save` or `apply` button in `Config` dialog, or `Restart` APP.
+TinyPedal automatically saves setting when user makes changes to widget position, or has toggled widget visibility, auto-hide, overlay-lock, etc. Changes will only take effect after `Reload` preset, or clicked `Save` or `Apply` button in `Config` dialog, or `Restart` APP.
 
 
 ## Backup JSON file
@@ -127,27 +144,27 @@ To restore all heatmap settings back to default, just delete `heatmap.json` file
 
 
 # User files
-TinyPedal generates & saves user session data in specific folders. Session data can be reset by accessing `Reset data` submenu from `Overlay` menu in main window; or, delete data file from corresponding folder.
+TinyPedal generates & saves user session data in specific folders defined in `User path`. Session data can be reset by accessing `Reset data` submenu from `Overlay` menu in main window; or, delete data file from corresponding folder.
 
 
-## Deltabest
-Deltabest data is stored as `CSV` format (.csv extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
+## Delta best
+Delta best data is stored as `CSV` format (.csv extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
 
 ## Energy delta
-Energy delta data is stored as `CSV` format (.energy extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
+Energy delta data is stored as `CSV` format (.energy extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
 
 ## Fuel delta
-Fuel delta data is stored as `CSV` format (.fuel extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
+Fuel delta data is stored as `CSV` format (.fuel extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
 
 ## Sector best
-Sector best data is stored as `CSV` format (.sector extension) under `TinyPedal\deltabest` folder. Those files can be opened in spreadsheet or notepad programs.
+Sector best data is stored as `CSV` format (.sector extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
 
 ## Track map
-Track map is stored as `SVG` vector image format (.svg extension) under `TinyPedal\trackmap` folder.
+Track map is stored as `SVG` vector image format (.svg extension) under `TinyPedal\trackmap` folder (default).
 
 The SVG vector map file contains two coordinate paths:
 * First is global x,y position path, used for drawing track map.
@@ -157,7 +174,7 @@ Each sector position index is also stored in SVG file for finding sector coordin
 
 
 ## Brand logo
-TinyPedal supports user-defined brand logo image in `PNG` format (.png extension) which is placed under `TinyPedal\brandlogo` folder.
+TinyPedal supports user-defined brand logo image in `PNG` format (.png extension) which is placed under `TinyPedal\brandlogo` folder (default).
 
 Note: TinyPedal does not provide brand logo image assets, it is up to user to prepare images. Maximum `PNG` file size is limited to `1MB`.
 
@@ -226,7 +243,7 @@ Set gap (screen pixel) between elements in a widget, only accept integer, `1` = 
 Mono type font is highly recommended. To set custom font, write `full font name` inside quotation marks. If a font name is invalid, a default fallback font will be used by program.
 
     font_size
-Set font size, increase or decrease font size will also apply to widget size. Value only accept `integer`, do not put any decimal place.
+Set font size in pixel, increase or decrease font size will also apply to widget size.
 
     font_weight
 Acceptable value: `normal` or `bold`.
@@ -257,7 +274,7 @@ Set amount decimal places to keep.
 
 
 ## Application
-**Application options can be accessed from `Window` menu in main window.**
+**Application options can be accessed from `Config` and `Window` menu in main window.**
 
     show_at_startup
 Show main window at startup, otherwise hides to tray icon.
@@ -266,20 +283,29 @@ Show main window at startup, otherwise hides to tray icon.
 Minimize to tray when user clicks `X` close button.
 
     remember_position
-Remember last window position.
+Remember main window last position.
 
+    show_confirmation_for_batch_toggle
+Show confirmation dialog for enabling or disabling all widgets or modules. This option is enabled by default.
 
-## Overlay
-**Overlay options can be accessed from `Overlay` menu in main window, or from tray icon menu.**
+    enable_auto_load_preset
+Enable `Auto load preset` system to allow auto loading user-defined game-specific preset depends on active game (currently supports RF2 and LMU).
 
-    fixed_position
-Check whether widget is locked at startup. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+Auto loading preset is triggered when a new or different game is started & active. Auto loading will only trigger once per game change. A preset must be tagged as `primary` for specific game before it can be auto loaded, see `Preset management` section for details.
 
-    auto_hide
-Check whether auto hide is enabled. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+This option is disabled by default.
 
-    enable_grid_move
-Enable grid-snap effect while moving widget for easy alignment and repositioning.
+    grid_move_size
+Set grid size for grid move, value in pixel. Default is `8` pixel. Minimum value is limited to `1`.
+
+    minimum_update_interval
+Set minimum refresh rate limit for widget and module in milliseconds. This option is used for preventing extremely low refresh rate that may cause performance issues in case user incorrectly sets `update_interval` and `idle_update_interval` values. Default value is `10`, and should not be modified.
+
+    maximum_saving_attempts
+Set maximum retry attempts for preset saving. Default value is `10`. Minimum value is limited to `3` maximum attempts. Note, each attempt has a roughly 50ms delay. If all saving attempts failed, saving will be aborted, and old preset file will be restored to avoid preset file corruption.
+
+    position_x, position_y
+Define main window position on screen in pixels. Those values will be auto updated and saved.
 
 
 ## Compatibility
@@ -299,14 +325,48 @@ Sets global background color for all widgets.
 
 Note, global background color will only be visible when `enable_translucent_background` option is disabled or translucent background is not supported. Some widgets with own background setting may override this option.
 
-    grid_move_size
-Set grid size for grid move, value in pixel. Default is `8` pixel. Minimum value is limited to `1`.
 
-    minimum_update_interval
-Set minimum refresh rate limit for widget and module in milliseconds. This option is used for preventing extremely low refresh rate that may cause performance issues in case user incorrectly sets `update_interval` and `idle_update_interval` values. Default value is `10`, and should not be modified.
+## User path
+**User path options can be accessed from `Config` menu in main window.**
 
-    maximum_saving_attempts
-Set maximum retry attempts for preset saving. Default value is `10`. Minimum value is limited to `3` maximum attempts. Note, each attempt has a roughly 50ms delay. If all saving attempts failed, saving will be aborted, and old preset file will be restored to avoid preset file corruption.
+User path dialog allows customization to global user path for storing different user data.
+
+To change user path, double-clicking on edit box to open `Select folder` dialog; or manually editing path text. Folder will be automatically created if does not exist.
+
+Click `Apply` or `Save` button to verify and apply new paths. Invalid path will not be applied.
+
+**Notes to relative and absolute path**
+
+User path that sets inside TinyPedal root folder will be automatically converted to relative path. Relative path is not considered global path, and does not share data between multiple copies of TinyPedal. This is done to retain portability and compatibility with old version.
+
+To share user path across multiple copies of TinyPedal, user must set path to place outside TinyPedal APP root folder.
+
+**Default user path:**
+
+* On windows, all user paths are set inside TinyPedal root folder as relative paths:
+    * brandlogo/
+    * deltabest/
+    * settings/
+    * trackmap/
+
+* On linux, all user paths are set outside TinyPedal root folder as absolute paths:
+    * home/username/.config/TinyPedal/brandlogo/
+    * home/username/.config/TinyPedal/settings/
+    * home/username/.local/share/TinyPedal/deltabest/
+    * home/username/.local/share/TinyPedal/trackmap/
+
+
+## Overlay
+**Overlay options can be accessed from `Overlay` menu in main window, or from tray icon menu.**
+
+    fixed_position
+Check whether widget is locked at startup. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+
+    auto_hide
+Check whether auto hide is enabled. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+
+    enable_grid_move
+Enable grid-snap effect while moving widget for easy alignment and repositioning.
 
 
 ## Shared memory API
@@ -480,7 +540,7 @@ Enable delta module.
 Set number of samples for delta data smoothing calculation using exponential moving average (EMA) method. Value range in `1` to `100`. Higher value results more smoothness, but may lose accuracy. Default is `30` samples. Set to `1` to disable smoothing.
 
     laptime_pace_samples
-Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set to `1` to disable averaging. Note, initial laptime pace is always based on player's all time personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
+Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set `1` to disable averaging. Note, initial laptime pace is always based on player's all time personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
 
     laptime_pace_margin
 Set additional margin for current laptime that cannot exceed the sum of `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
@@ -593,6 +653,12 @@ Lap difference (percentage) threshold for tagging opponents as behind. Default i
 
 ## Wheels
 **This module provides wheel radius and slip ratio data.**
+
+    minimum_axle_rotation
+Set minimum axle rotation (radians per second) for calculating wheel radius and differential locking percent. Default value is `4`.
+
+    maximum_rotation_difference_front, maximum_rotation_difference_rear
+Set maximum rotation difference (percentage) between left or right wheel rotation and same axle rotation for limiting wheel radius calculation. Setting higher difference value may result inaccurate wheel radius reading. Default value is `0.002`.
 
     last_vehicle_info
 Last saved vehicle identifier. This option is not for manual editing.
@@ -725,6 +791,9 @@ Show elevation difference in game's coordinate system.
     show_odometer
 Show odometer that displays total driven distance of local player. 
 
+    odometer_maximum_digits
+Set maximum number of display digits.
+
     meters_driven
 This value holds the total distance(meters) that local player has driven. Accept manual editing.
 
@@ -799,6 +868,30 @@ Show deltabest against current personal stint best lap time. Note: stint deltabe
 
     show_deltalast
 Show delta against personal last lap time (deltalast). Note: deltalast will be reset upon ESC.
+
+
+## Differential
+**This widget displays wheel differential locking info.**
+
+    layout
+2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
+
+    show_inverted_locking
+Invert minimum differential locking percent reading.
+
+    show_power_locking_*, show_coast_locking_*
+Show minimum differential locking percent between left and right wheels on the same axle under power (on throttle) or coasting (off throttle).
+
+A "100%" reading indicates two wheels on the same axle are rotating at same speed; while "0%" indicates that one of the wheels is completely spinning or locked.
+
+    off_throttle_threshold
+Set throttle threshold which counts as off throttle if throttle position is lower, value range in `0.0` to `1.0`. Default is `0.01`.
+
+    on_throttle_threshold
+Set throttle threshold which counts as on throttle if throttle position is higher, value range in `0.0` to `1.0`. Default is `0.01`.
+
+    power_locking_reset_cooldown, coast_locking_reset_cooldown
+Set cooldown duration (seconds) before resetting minimum power or coast locking percent value if value hasn't changed during cooldown period. Default is `5` seconds.
 
 
 ## DRS
@@ -929,7 +1022,7 @@ Show engine power.
 **This widget displays flags, pit state, warnings, start lights info.**
 
     layout
-2 layouts are available: `0` = horizontal layout, `1` = vertical layout.
+2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
     show_pit_timer
 Show pit timer, and total amount time spent in pit after exit pit.
@@ -1318,7 +1411,7 @@ Set center mark line width in pixels.
 Set size of instrument icon in pixel. Minimum value is limited to `16`.
 
     layout
-2 layouts are available: `0` = horizontal layout, `1` = vertical layout.
+2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
     show_headlights
 Show Headlights state.
@@ -1339,7 +1432,7 @@ Show Wheel Slip state.
 Set percentage threshold for triggering wheel lock warning under braking. `0.3` means 30% of tyre slip ratio.
 
     wheel_slip_threshold
-Set percentage threshold for triggering wheel slip warning. `0.1` means 10% of tyre slip ratio.
+Set percentage threshold for triggering wheel slip warning under acceleration. `0.1` means 10% of tyre slip ratio.
 
 
 ## Lap time history
@@ -1356,6 +1449,22 @@ Show virtual energy consumption instead of fuel consumption if available. This o
 
     show_empty_history
 Show empty lap time history. Default is `false`, which hides empty rows.
+
+
+## Laps and position
+**This widget displays lap number, driver overall position, position in class info.**
+
+    show_lap_number
+Show your current lap number (lap progression) & max laps if available.
+
+    bkg_color_maxlap_warn
+Set warning color that shows 1 lap before exceeding max-lap in qualify (or indicates the last lap of a lap-type race).
+
+    show_position_overall
+Show your current overall position against all drivers in a session.
+
+    show_position_in_class
+Show your current position in class against all drivers from the same class.
 
 
 ## Navigation
@@ -1490,17 +1599,26 @@ Set vehicle round border radius.
     vehicle_outline_width
 Set vehicle outline width.
 
+    enable_radar_fade
+Enable radar gradually fade in/out effect.
+
+    radar_fade_out_radius
+Set radar fade out radius relative to radar radius. Value range in `0.5` to `1.0`. Default value is `0.98`.
+
+    radar_fade_in_radius
+Set radar fade in radius relative to radar radius. Minimum value is limited to `0.1`, maximum value cannot exceed `radar_fade_out_radius`. Default value is `0.8`.
+
     show_background
 Show background color that covers entire widget.
 
     show_circle_background
 Show circle background color.
 
-    show_fade_out
-Fade out Radar edge.
+    show_edge_fade_out
+Fade out radar edge.
 
-    fade_in_radius, fade_out_radius
-Set fade in/out radius, value range in `0.0` to `1.0`.
+    edge_fade_in_radius, edge_fade_out_radius
+Set fade in/out radius relative to radar radius, value range in `0.0` to `1.0`.
 
     show_overlap_indicator
 Show overlap indicator when there is nearby side by side vehicle.
@@ -1542,7 +1660,7 @@ Auto hides radar display when no nearby vehicles.
 Auto hides radar in private qualifying session, requires both `auto_hide` and `RestAPI Module` enabled.
 
     auto_hide_time_threshold
-Set amount time(unit second) before triggering auto hide. Default is `1` second.
+Set amount time(unit second) before triggering auto hide. Default is `1` second. Note, this option has no effect while `enable_radar_fade` is enabled.
 
     auto_hide_minimum_distance_ahead, behind, side
 The three values define an invisible rectangle area(unit meter) that auto hides radar if no vehicle is within the rectangle area. Default value is `-1`, which auto scales with `radar_radius` value. Set to any positive value to customize radar auto-hide range. Note, each value is measured from center of player's vehicle position.
@@ -1637,10 +1755,13 @@ Show random color for unknown class name that is not defined in `classes.json`.
 Set class name display width, value is in chars, 4 = 4 chars wide.
 
     show_pit_status
-Show indicator whether driver is currently in pit.
+Show indicator whether driver is currently in pit or garage.
 
     pit_status_text
 Set custom pit status text which shows when driver is in pit.
+
+    garage_status_text
+Set custom garage status text which shows when driver is in garage.
 
     show_tyre_compound
 Show tyre compound index (front/rear).
@@ -1784,7 +1905,9 @@ Set detection range (in seconds) near (after) start/finish line to show color in
 Set detection range (in seconds) near (before) start/finish line to show color indicator when vehicle is within the range (or less). Default is `20` seconds. Default color is orange.
 
     leader_laptime_pace_samples
-Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set to `1` to disable averaging. Note, initial laptime pace is always based on leader's session personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
+Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set `1` to disable averaging.
+
+Note, initial laptime pace is always based on leader's session personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
 
     leader_laptime_pace_margin
 Set additional margin for current laptime that cannot exceed the sum of `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
@@ -1852,21 +1975,12 @@ Set clock format string. To show seconds, add `%S`, such as `%H:%M:%S %p`. See [
     show_session_timer
 Show session timer, accuracy may be limited by specific sim API.
 
-    show_lapnumber
-Show your current lap number & max laps (if available).
-
-    bkg_color_maxlap_warn
-Set warning color that shows 1 lap before exceeding max-lap in qualify (or indicates the last lap of a lap-type race).
-
-    show_position
-Show your current position against all drivers in a session.
-
 
 ## Speedometer
 **This widget displays conditional speed info.**
 
     layout
-2 layouts are available: `0` = horizontal layout, `1` = vertical layout.
+2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
     show_speed
 Show current vehicle speed.
@@ -1886,11 +2000,8 @@ Set throttle threshold which counts as off throttle if throttle position is lowe
     on_throttle_threshold
 Set throttle threshold which counts as on throttle if throttle position is higher, value range in `0.0` to `1.0`. Default is `0.01`.
 
-    speed_minimum_reset_cooldown
-Set cooldown duration (seconds) before resetting minimum speed value.
-
-    speed_maximum_reset_cooldown
-Set cooldown duration (seconds) before resetting maximum speed value.
+    speed_minimum_reset_cooldown, speed_maximum_reset_cooldown
+Set cooldown duration (seconds) before resetting minimum or maximum speed value.
 
 
 ## Standings
@@ -1988,6 +2099,19 @@ Set the minimum stint time threshold in minutes for updating stint history. This
 
     position_max_range
 Set visualized maximum suspension position range (millimeter).
+
+
+## System performance
+**This widget displays system performance info.**
+
+    show_system_performance
+Show system's overall CPU utilization (percent) and memory usage (GB). Note, sampling interval is determined by `update_interval` setting.
+
+    show_tinypedal_performance
+Show TinyPedal's CPU utilization (percent) and memory usage (MB).
+
+    average_samples
+Set number of samples for average CPU utilization calculation (EMA). Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable averaging.
 
 
 ## Timing
@@ -2137,6 +2261,9 @@ Show carcass temeperature rate of change for a specific time interval.
     rate_of_change_interval
 Set time interval in seconds for rate of change calculation. Default interval is `5` seconds. Minimum interval is limited to `1` second, maximum interval is limited to `60` seconds.
 
+    rate_of_change_smoothing_samples
+Set number of samples for rate of change data smoothing calculation (EMA). Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+
     show_tyre_compound
 Show tyre compound index (front/rear).
 
@@ -2230,33 +2357,35 @@ Show fuel bias (estimated laps difference) between fuel and virtual energy. Posi
 ## Weather
 **This widget displays weather info.**
 
-    show_percentage_sign
-Set `true` to show percentage sign for rain & wetness display.
-
     show_temperature
 Show track & ambient temperature.
 
     show_rain
-Show rain percentage.
+Show rain precipitation in percentage.
 
     show_wetness
-Show surface condition, minimum, maximum, and average wetness.
+Show average surface wetness in percentage.
+
+    temperature_trend_interval, raininess_trend_interval, wetness_trend_interval
+Set weather change trend interval in seconds for temperature, raininess, surface wetness readings. Default interval is `60` seconds.
+
+If weather readings increased within the interval, `▲` uparrow sign will be shown; if readings decreased within the interval, `▼` downarrow sign will be shown; If readings has not changed during the interval, `●` sign will be shown after.
 
 
 ## Weather forecast
 **This widget displays weather forecast info.**
 
     layout
-2 layouts are available: `0` = show columns from left to right, `1` = show columns from right to left.
+2 layouts are available: `0` = show columns from left to right, `1` = show columns from right to left. Note, the `now` column always shows current weather condition.
 
     show_estimated_time
 Show estimated time reading for upcoming weather. Note, estimated time reading only works in time-based race. Other race type such as lap-based race shows `n/a` instead.
 
     show_ambient_temperature
-Show estimated ambient temperature reading for upcoming weather.
+Show estimated ambient temperature reading for upcoming weather. Note, the `now` column always shows current ambient temperature instead.
 
     show_rain_chance_bar
-Show visualized rain chance bar reading for upcoming weather.
+Show visualized rain chance bar reading for upcoming weather. Note, the `now` column always shows current raininess instead.
 
     number_of_forecasts
 Set number of forecasts to display. Value range in `1` to `4`. Default is `4` forecasts.
