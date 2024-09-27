@@ -29,6 +29,12 @@ However there are some VR programs capable of projecting application windows int
 ### Q: Track map is not shown in Track map Widget or Navigation Widget?
 Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by Mapping Module, make sure it is enabled.
 
+### Q: How to increase widget size?
+The size of most widgets is determined by `font size` option in each of widget's setting, where increase `font size` will also increase widget size. It is also possible to adjust font size for all widgets at once by using `Global Font Override` dialog from main `Config` menu. Note, there are some widgets are not affected by font size, but by special display size options which can be found in widget's `Config` dialog.
+
+### Q: How to update old TinyPedal version to newer version (or downgrade to old version)?
+Just extra all contents that are inside TinyPedal folder from a newer released ZIP file into a previous version of TinyPedal folder and override same files; the same thing can also be done to downgrade a newer version to old one. Note, a newer released version will auto-update old user setting and add new setting after first-time loading. It may still be a good idea to manually backup old setting before updating.
+
 
 ## rFactor 2 & Le Mans Ultimate
 
