@@ -783,10 +783,14 @@ Show brake thickness (millimeter) instead of percentage, which also affects wear
 
 Note, brake maximum thickness (for percentage wear calculation) is retrieved at the moment when car leaves garage or has brake repaired or changed. Reloading a preset or restarting APP in the middle of a running stint could result wrong maximum thickness and percentage wear calculation, which should be avoided.
 
-    brake_failure_thickness
+    front_brake_failure_thickness, rear_brake_failure_thickness
 Manually set millimeter thickness threshold at brake failure, this setting affects brake thickness readings and overall brake wear calculation. For example, if brake thickness is `40`mm, and brake failure thickness is `25`mm, then effective thickness is 40 - 25 = 15mm.
 
-Note, brake failure thickness threshold data is not available from game API, it may require testing to find out, and may vary from vehicle to vehicle. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
+Note, brake failure thickness threshold data is not available from game API, it may require testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
+
+Some reference brake failure thickness threshold:
+Hypercar and P2 classes in LMU usually have `25`mm brake failure threshold.
+GTE class in LMU usually has `30`mm brake failure threshold.
 
     show_remaining
 Show total remaining brake in percentage that changes color according to wear.
@@ -825,8 +829,11 @@ Set warning threshold for estimated brake lifespan in minutes. Default is `5` la
     show_track_clock
 Show current in-game clock time of the circuit.
 
+    enable_track_clock_synchronization
+Enable auto track clock and time scale synchronization. RestAPI module must be enabled to synchronize track clock from Rest API.
+
     track_clock_time_scale
-Set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if RestAPI module is disabled or Rest API data is not available.
+Maually set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if `enable_track_clock_synchronization` option is disabled.
 
     track_clock_format
 Set track clock format string. To show seconds, add `%S`, such as `%H:%M:%S %p`. See [link](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) for full list of format codes.
