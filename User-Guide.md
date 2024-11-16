@@ -92,7 +92,7 @@ To sort brand name in orders, click `Sort` button.
 
 To remove a brand name, select a vehicle name and click `Delete` button.
 
-To batch rename brand name, click `Rename` button.
+To batch replace brand name, click `Replace` button.
 
 To reset all brands setting to default, click `Reset` button; or manually delete `brands.json` file.
 
@@ -126,11 +126,15 @@ To add temperature, click `Add` button.
 
 To sort temperature list in orders, click `Sort` button.
 
+To batch offset temperature values, click `Offset` button. Click `Scale Mode` check box to scale temperature values. Note, offset option will be reset to `0` each time after applying. Last applied offset value is displayed on top of dialog.
+
 To remove a temperature, click `X` button of a temperature row.
 
 To select a different heatmap preset, click `drop-down list` at top, and select a preset name. Note: by selecting a different preset, any changes to previously selected heatmap will be saved in cache, and only be saved to file after clicking `Apply` or `Save` Button.
 
 To create a new heatmap preset, click `New` button. Note: only alphabetic characters, numbers, underscores are accepted in preset name, and renaming preset is not supported.
+
+To duplicate a heatmap preset, click `Copy` button.
 
 To delete selected heatmap preset, click `Delete` button. Note: built-in presets cannot be deleted.
 
@@ -164,13 +168,29 @@ Sector best data is stored as `CSV` format (.sector extension) under `TinyPedal\
 
 
 ## Track map
-Track map is stored as `SVG` vector image format (.svg extension) under `TinyPedal\trackmap` folder (default).
+Track map is stored as `SVG` vector image format (.svg extension) under `TinyPedal\trackmap` folder (default). Track map can be viewed with `Track Map Viewer` from `Tools` menu in main window.
 
 The SVG vector map file contains two coordinate paths:
 * First is global x,y position path, used for drawing track map.
 * Second is corresponding track distance & elevation path, used for drawing elevation plot.
 
 Each sector position index is also stored in SVG file for finding sector coordinates.
+
+
+## Pace notes
+`TinyPedal Pace Notes` file is stored as `TPPN` format (.tppn extension) under `TinyPedal\pacenotes` folder (default). Pace notes can be created or edited with `Track Notes Editor` from `Tools` menu in main window.
+
+Pace notes files are mainly used for playback pace notes sounds for specific tracks.
+
+To allow `auto notes loading` function to work, pace notes file name must match same track map file name.
+
+
+## Track notes
+`TinyPedal Track Notes` file is stored as `TPTN` format (.tptn extension) under `TinyPedal\tracknotes` folder (default). Track notes can be created or edited with `Track Notes Editor` from `Tools` menu in main window.
+
+Track notes files are mainly used for displaying corner and section names for specific tracks, or providing additional info at specific track location while driving.
+
+To allow `auto notes loading` function to work, track notes file name must match same track map file name.
 
 
 ## Brand logo
@@ -325,6 +345,11 @@ Sets global background color for all widgets.
 
 Note, global background color will only be visible when `enable_translucent_background` option is disabled or translucent background is not supported. Some widgets with own background setting may override this option.
 
+    multimedia_plugin_on_windows
+Set multimedia plugin for playing sound file on windows. Default is using `WMF` plugin.
+
+Note, if the option is set on `DirectShow`, additional audio decoder software may be required to play certain sound formats, such as `MP3`. This option requires restarting TinyPedal to take effect.
+
 
 ## User path
 **User path options can be accessed from `Config` menu in main window.**
@@ -348,10 +373,14 @@ To share user path across multiple copies of TinyPedal, user must set path to pl
     * deltabest/
     * settings/
     * trackmap/
+    * pacenotes/
+    * tracknotes/
 
 * On linux, all user paths are set outside TinyPedal root folder as absolute paths:
     * home/username/.config/TinyPedal/brandlogo/
     * home/username/.config/TinyPedal/settings/
+    * home/username/.config/TinyPedal/pacenotes/
+    * home/username/.config/TinyPedal/tracknotes/
     * home/username/.local/share/TinyPedal/deltabest/
     * home/username/.local/share/TinyPedal/trackmap/
 
@@ -458,6 +487,28 @@ Select `Anonymous` for unspecified player, which is equivalent to player index `
 Click `Refresh` button to manually refresh player name list.
 
 
+## Pace Notes Playback
+**Pace notes playback control panel can be accessed from `Pace Notes` tab in main window.**
+
+Note, `Notes Module` must be enabled to allow pace notes playback.
+
+Click `Enabled Playback` or `Disabled Playback` button to quickly enable or disable pace notes playback. Disabling this option does not affect `Notes Module` or `Pace notes Widget`.
+
+Enable `Manually Select Pace Notes File` check box to disable auto-file-name matching, and manually select a pace notes file that can be played on any track. By default, pace notes file is automatically loaded from `pace_notes_path` if a file that matches current track name is found. This option takes immediate effect when changed.
+
+`Sound file path` sets path for loading pace notes sound files that matches value from `pace note` column found in pace notes file. If no sound file found, sound won't be played. This option takes immediate effect when changed.
+
+`Sound format` sets sound format for loading sound file. This option only takes effect after clicked any `Set` button.
+
+`Global offset` adds global position offset (in meters) to current vehicle position on track, which affects when next pace note line will be played. This option only takes effect after clicked any `Set` button.
+
+`Max duration` sets maximum playback duration for each sound file, which can be used to limit sound file maximum playing duration. Default duration is 10 seconds. This option only takes effect after clicked any `Set` button.
+
+`Max Queue` sets maximum number of sound files in playback queues. Default is `5` sound files. This option only takes effect after clicked any `Set` button.
+
+`Playback volume` sets output volume for sound file. This option takes effect when next sound file is played.
+
+
 ## Fuel calculator
 **Fuel calculator can be accessed from `Tools` menu in main window.**
 
@@ -524,6 +575,100 @@ Set starting fuel or energy. This value is only used for calculating `Average re
 
     Average refueling, Average replenishing
 Show average refueling or replenishing per pit stop, and display warning color if value exceeds `Tank capacity` (fuel) or `100%` (energy).
+
+
+## Track Map Viewer
+**Track map viewer can be accessed from `Tools` menu in main window.**
+
+To load a track map, click `Load Map` button. Map file name will be displayed alongside if file is successfully loaded. Note, only track map files (.svg extension) that generated from TinyPedal Mapping Module are supported.
+
+To customize map display, click `Config` button. Note, some display options may require reload track map file to be updated.
+
+To zoom map in or out, scroll mouse wheel in map display area; or adjust `Zoom` spin box value.
+
+To move current position on map, use position slider at bottom of map display; or adjust `Position` spin box value.
+
+To increase or decrease current nodes selection, adjust `Nodes` spin box value. Note, minimum nodes selection is limited to `3` nodes, maximum nodes selection cannot exceed total map nodes.
+
+To toggle on or off specific map display, `Right-Click` on map display area to open context menu, includes:
+* Map info - Show map length, total map nodes.
+* Position info - Show current node position and global XYZ coordinates (Z is elevation).
+* Curve info - Show curve section length, grade, radius, angle, curvature.
+* Slope info - Show slope grade, percent, angle, height delta.
+* Center mark - Mark current node position.
+* Distance circle - Show reference distance circles.
+* Osculating circle - Show osculating circle that calculated from curve section.
+* Curve section - Show curve section from current nodes selection.
+* Marked coordinates - Show marked coordinates if available.
+* Highlighted coordinates - Show highlighted coordinates if available.
+* Dark background - Show dark background color.
+
+---
+
+    inner_margin
+Set inner margin for info display.
+
+    position_increment_step
+Set single increment step for position slider and spin box. Default is `5` meters.
+
+    curve_grade_*
+Set corner curve classification by radius (meters). Set value to `-1` to exclude from grade selection.
+
+    length_grade_*
+Set corner length classification by meters.
+
+    slope_grade_*
+Set road slope classification by slope percent.
+
+
+## Track Notes Editor
+**Track notes editor allows for creating and editing track or pace notes, which can be accessed from `Tools` menu in main window.**
+
+Note, by default the editor starts in `Pace Notes` edit mode as displayed in status bar.
+
+**Important note, the editor does not provide `undo` function, it is recommended to save file before doing heavy modification.**
+
+The editor consists of two panel views:  
+* Left panel is the `Track Map Viewer`, which can be used to visualize track map and providing analytic info for assisting notes creation. For detailed usage, see `Track Map Viewer` section.
+* Right panel is the track and pace notes editor, which allows to create, open, and save track or pace notes file.
+
+The table view consists of multiple columns: 
+* `distance` column defines track position (in meters) of a note line.
+* `pace note` column (in Pace Notes edit mode) defines `pace note` name that is used to match pace note sound file name. Because windows system excludes some special characters from used in file name, the `pace note` column will automatically strip off invalid characters.
+* `track note` column (in Track Notes edit mode) defines track `corner name` or `section name` or any thing user wish to note.
+* `comment` column defines optional extra info for `pace note` or `track note` column for user.
+
+To create or open pace notes, click `File` and select `New Pace Notes` or `Open Pace Notes`.
+
+To create or open track notes, click `File` and select `New Track Notes` or `Open Track Notes`.
+
+To save notes file, click `Save`. Note, notes file name should exactly match with track name from track map file name for `auto notes loading` function to work. The editor will try to retrieve track name automatically in an active session, or from an opened track map in `Track Map Viewer`.
+
+To save notes file to other formats for used in other games, select a file format name from `save type` in save dialog, such as `GPL Pace Notes (*.ini)` which saves pace notes in GPL pace notes file format. Note, only `TinyPedal` notes file formats are supported for used in TinyPedal.
+
+To hide map viewer, click `Hide Map`. To show map viewer, click `Show Map`.
+
+To edit metadata info, click `Info`. Metadata info provides optional info to notes:  
+* `Title` of notes.
+* `Author` of notes.
+* `Date` when notes created or modified.
+* `Description` about notes.
+
+To set `distance` (position) value, first select one cell from `distance` column, then click `Set Pos` and click either `From Map` or `From Telemetry`. Note, `From Map` retrieves `distance` data from track map that opened in `Track Map Viewer`; `From Telemetry` retrieves `distance` data from current on-track vehicle position.
+
+To add a note line, click `Add`, which adds a new note line at the end of notes table.
+
+To insert a note line, first select a note line from notes table, then click `Insert` to insert a new note line `above` selected note line. To insert below selected note line, right-click on selected note line and click `Insert Row Below` from context menu.
+
+To sort notes table, click `Sort`.
+
+To delete notes, first select one or multiple note lines from notes table, then click `Delete`.
+
+To replace words, click `Replace` and select a column, then use `Find` and `Replace` to find and replace words.
+
+To batch offset `distance` (position) values, first select one or multiple note lines from `distance` column, then click `Offset` button. Click `Scale Mode` check box to scale distance values. Note, offset option will be reset to `0` each time after applying. Last applied offset value is displayed on top of dialog.
+
+To highlight a `distance` value on `Track Map Viewer`, right-click on a note line and click `Highlight on Map`.
 
 
 # Modules
@@ -599,6 +744,13 @@ Enable hybrid module.
 Enable mapping module.
 
 
+## Notes
+**This module processes track & pace notes data.**
+
+    module_notes
+Enable notes module.
+
+
 ## Relative
 **This module provides vehicle relative & standings data.**
 
@@ -659,6 +811,9 @@ Set minimum axle rotation (radians per second) for calculating wheel radius and 
 
     maximum_rotation_difference_front, maximum_rotation_difference_rear
 Set maximum rotation difference (percentage) between left or right wheel rotation and same axle rotation for limiting wheel radius calculation. Setting higher difference value may result inaccurate wheel radius reading. Default value is `0.002`.
+
+    cornering_radius_sampling_interval
+Set position sampling interval for cornering radius calculation. Value range in `5` to `100`. Default sampling interval is `10`, which is roughly 200ms interval between each recorded position. Higher value may result inaccuracy. Note, this option does not affect position recording interval.
 
     last_vehicle_info
 Last saved vehicle identifier. This option is not for manual editing.
@@ -850,8 +1005,14 @@ Show odometer that displays total driven distance of local player.
     odometer_maximum_digits
 Set maximum number of display digits.
 
+    show_distance_into_lap
+Show distance into current lap.
+
+    show_cornering_radius
+Show cornering radius calculated in real-time.
+
     meters_driven
-This value holds the total distance(meters) that local player has driven. Accept manual editing.
+This value holds the total distance (meters) that local player has driven. Accept manual editing.
 
 
 ## Damage
@@ -967,7 +1128,7 @@ Invert minimum differential locking percent reading.
     show_power_locking_*, show_coast_locking_*
 Show minimum differential locking percent between left and right wheels on the same axle under power (on throttle) or coasting (off throttle).
 
-A "100%" reading indicates two wheels on the same axle are rotating at same speed; while "0%" indicates that one of the wheels is completely spinning or locked.
+A `100%` reading indicates two wheels on the same axle are rotating at same speed; while `0%` indicates that one of the wheels is completely spinning or locked.
 
     off_throttle_threshold
 Set throttle threshold which counts as off throttle if throttle position is lower, value range in `0.0` to `1.0`. Default is `0.01`.
@@ -1632,6 +1793,28 @@ Set minimum time delay between each P2P activation, unit in seconds.
 Set maximum P2P activation time per lap, unit in seconds.
 
 
+## Pace notes
+**This widget displays pace notes, comments, debugging info.**
+
+    show_background
+Show background color. Turn off to show text only.
+
+    show_pace_notes
+Show nearest pace notes info behind current vehicle position.
+
+    show_comments
+Show nearest pace notes comments info behind current vehicle position.
+
+    show_debugging
+Show nearest pace notes index number behind current vehicle position, and distance value (meters) behind current position to next index position.
+
+    pace_notes_width, comments_width, debugging_width
+Set maximum display width, value in chars, such as 10 = 10 chars.
+
+    auto_hide_if_not_available
+Auto hide this widget if pace notes data is not available for current track.
+
+
 ## Pedal
 **This widget displays pedal input and force feedback info.**
 
@@ -2268,6 +2451,31 @@ Show sector line mark.
 
     show_vehicle_standings
 Show vehicle standings info on track map.
+
+
+## Track notes
+**This widget displays track notes, comments, debugging info.**
+
+    show_background
+Show background color. Turn off to show text only.
+
+    show_track_notes
+Show nearest track notes info behind current vehicle position.
+
+    track_notes_uppercase
+Set track notes text to uppercase.
+
+    show_comments
+Show nearest track notes comments info behind current vehicle position.
+
+    show_debugging
+Show nearest track notes index number behind current vehicle position, and distance value (meters) behind current position to next index position.
+
+    track_notes_width, comments_width, debugging_width
+Set maximum display width, value in chars, such as 10 = 10 chars.
+
+    auto_hide_if_not_available
+Auto hide this widget if track notes data is not available for current track.
 
 
 ## Trailing
