@@ -634,7 +634,7 @@ The editor consists of two panel views:
 
 The table view consists of multiple columns: 
 * `distance` column defines track position (in meters) of a note line.
-* `pace note` column (in Pace Notes edit mode) defines `pace note` name that is used to match pace note sound file name. Because windows system excludes some special characters from used in file name, the `pace note` column will automatically strip off invalid characters.
+* `pace note` column (in Pace Notes edit mode) defines `pace note` name that is used to match pace note sound file name. Because windows system excludes some special characters from used in file name, the `pace note` column will automatically strip off invalid characters. Note, DO NOT write file extension (format) in `pace note` column. File extension should be set in `Pace Notes` control panel tab from main window.
 * `track note` column (in Track Notes edit mode) defines track `corner name` or `section name` or any thing user wish to note.
 * `comment` column defines optional extra info for `pace note` or `track note` column for user.
 
