@@ -1561,20 +1561,26 @@ Show speed reading below gear.
     font_scale_speed
 Set font scale for speed reading. This option only takes effect when `show_speed_below_gear` is enabled. Default is `0.5`.
 
-    show_battery_bar
-Show battery bar, which is only visible if electric motor available.
-
-    battery_bar_height
-Set battery bar height in pixels.
-
     show_speed_limiter
 Show pit speed limiter indicator.
 
     speed_limiter_text
 Set custom pit speed limiter text which shows when speed limiter is engaged.
 
+    show_battery_bar
+Show battery bar, which is only visible if electric motor available.
+
+    show_inverted_battery
+Invert battery bar progression.
+
+    battery_bar_height
+Set battery bar height in pixels.
+
     show_rpm_bar
 Show a RPM bar at bottom of gear widget, which moves when RPM reaches range between safe & max RPM.
+
+    show_inverted_rpm
+Invert RPM bar progression.
 
     rpm_bar_height
 RPM bar height, in pixel.
@@ -2019,6 +2025,9 @@ Set time gap display width, value is in chars, 5 = 5 chars wide.
     show_laptime
 Show driver's last lap time & pit timer if available.
 
+    show_highlighted_fastest_last_laptime
+Highlight the fastest last lap time within the same class if available.
+
     show_position_in_class
 Show driver's position standing in class.
 
@@ -2049,8 +2058,8 @@ Show each driver's pitstop count.
     show_pit_request
 Show pit request color indicator on pitstop count column.
 
-    show_vehicle_in_garage_for_race
-Show vehicles that are stored in garage stall during race (for example, DNF or DQ). Default is `false`.
+    show_vehicle_in_garage
+Show vehicles parked in garage stall. Default is `false`. Note, local player is always displayed.
 
     additional_players_front, additional_players_behind
 Set additional players shown on relative list. Each value is limited to a maximum of 60 additional players (for a total of 120 additional players). Default is `0`.
@@ -2352,6 +2361,39 @@ This enables scale marks on steering bar.
 Set gap between each scale mark in degree. Default is `90` degree. Minimum value is limited to `10` degree.
 
 
+## Steering wheel
+**This widget displays virtual steering wheel.**
+
+    show_custom_steering_wheel
+Show user-defined custom steering wheel image instead of default image.
+
+    custom_steering_wheel_image_file
+Set custom steering wheel image file path. Double-click this option in widget's `Config` dialog to select an image file.
+
+Note, image file must be in `PNG` format with same width and height. Maximum supported `PNG` file size is limited to `5MB`. Default image will be used if selected image is not valid.
+
+    display_size
+Set widget display size in pixels.
+
+    display_margin
+Set widget display margin in pixels.
+
+    show_steering_angle
+Show steering angle text in degree.
+
+    *_offset_x, *_offset_y
+Set steering angle text offset position (percentage), value range in `0.0` to `1.0`.
+
+    manual_steering_range
+Manually set steering display range in degree. Set to `0` to read physical steering range from API. This option may be useful when steering range value is not provided by some vehicles.
+
+    show_rotation_line
+Show steering rotation reference line, which can be useful to see if physical steering wheel is misaligned.
+
+    show_rotation_line_while_stationary_only
+Show rotation line only while vehicle is stationary (less than 1m/s).
+
+
 ## Stint history
 **This widget displays stint history info.**
 
@@ -2576,22 +2618,8 @@ Set number of samples for rate of change data smoothing calculation (EMA). Value
 Show tyre compound index (front/rear).
 
 
-## Tyre load
-**This widget displays visualized tyre load info.**
-
-    show_tyre_load_ratio
-Show percentage ratio of tyre load between each and total tyre load. Set `false` to show individual tyre load in Newtons.
-
-
-## Tyre pressure
-**This widget displays tyre pressure info.**
-
-
-## Tyre temperature
-**This widget displays tyre surface and inner layer temperature info.**
-
-    layout
-2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
+## Tyre inner layer
+**This widget displays tyre inner layer temperature info.**
 
     heatmap_name
 Set heatmap preset name that is defined in `heatmap.json` file.
@@ -2608,8 +2636,38 @@ Set `true` to show degree sign for each temperature value.
     leading_zero
 Set amount leading zeros for each temperature value. Default is `2`. Minimum value is limited to `1`.
 
-    show_innerlayer
-Show tyre inner layer temperature.
+    show_tyre_compound
+Show tyre compound index (front/rear).
+
+
+## Tyre load
+**This widget displays visualized tyre load info.**
+
+    show_tyre_load_ratio
+Show percentage ratio of tyre load between each and total tyre load. Set `false` to show individual tyre load in Newtons.
+
+
+## Tyre pressure
+**This widget displays tyre pressure info.**
+
+
+## Tyre temperature
+**This widget displays tyre surface temperature info.**
+
+    heatmap_name
+Set heatmap preset name that is defined in `heatmap.json` file.
+
+    swap_style
+Swap heatmap color between font & background color.
+
+    show_inner_center_outer
+Set inner, center, outer temperature display mode. Set `false` to show average temperature instead.
+
+    show_degree_sign
+Set `true` to show degree sign for each temperature value.
+
+    leading_zero
+Set amount leading zeros for each temperature value. Default is `2`. Minimum value is limited to `1`.
 
     show_tyre_compound
 Show tyre compound index (front/rear).
