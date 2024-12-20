@@ -1,7 +1,7 @@
 ## General
 
 ### Q: Widget appears too small on big screen, how to increase widget size?
-The size of each widget in TinyPedal can be adjusted from widget `Config` dialog. The size of most widgets is determined by `font size` option, while some others such as `Radar` or `Track map` widgets use specific `display size` options for size adjustment.
+The size of each widget in TinyPedal can be adjusted from widget `Config` dialog. The size of most widgets is determined by `font size` option, while some others such as `Radar` or `Track map` widgets use specific display `size` or `scale` options for size adjustment.
 
 To quickly increase or decrease size of most widgets, adjusting `Font Size Addend` option in `Global Font Override` dialog from main `Config` menu. For example, set `Font Size Addend` value to `+10` will make most widgets nearly doubled size.
 
