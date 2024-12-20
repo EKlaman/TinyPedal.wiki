@@ -59,6 +59,9 @@ For `Le Mans Ultimate`, user may have to manually enable plugin by editing `Cust
 ### Q: Why some telemetry data is not displayed (or returns 0) from some vehicles?
 Some vehicles (such as DLC) have certain telemetry data disabled from game API outputs for various reasons, which is not available for displaying.
 
+### Q: Why some data is not correctly updated or synchronized while in multi-player session?
+Due to limitation from game's API, some multi-player session data, such as `weather forecast` and `track clock time scale`, currently cannot be synchronized with game server, which is why they cannot be displayed correctly.
+
 ### Q: Why Damage Widget cannot show detached Front/Rear Wings or other loose parts?
 RF2 API only provides a generic detached-parts detection boolean value, which returns `True` if any parts were detached. It cannot tell which parts were lost. So in order to avoid confusion, detached parts display is not provided.
 
