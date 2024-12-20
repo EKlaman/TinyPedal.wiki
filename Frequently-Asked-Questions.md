@@ -1,5 +1,15 @@
 ## General
 
+### Q: Widget appears too small on big screen, how to increase widget size?
+The size of each widget in TinyPedal can be adjusted from widget `Config` dialog. The size of most widgets is determined by `font size` option, while some others such as `Radar` or `Track map` widgets use specific `display size` options for size adjustment.
+
+To quickly increase or decrease size of most widgets, adjusting `Font Size Addend` option in `Global Font Override` dialog from main `Config` menu. For example, set `Font Size Addend` value to `+10` will make most widgets nearly doubled size.
+
+### Q: How to update old TinyPedal version to newer version (or downgrade to older version)?
+Just extract all contents that are inside TinyPedal folder from a newer released ZIP file into a previous version of TinyPedal folder and override same files; the same thing can also be done to downgrade a newer version to older ones.
+
+Note, a newer released version will auto-update old user setting and add new setting after first-time loading. It may still be a good idea to manually backup old setting before updating.
+
 ### Q: Some anti-virus detected potential malware in build files, are the files safe to use?
 All build files currently available from [Releases page](https://github.com/s-victor/TinyPedal/releases) were remotely built from source code using automated [github actions](https://github.com/s-victor/TinyPedal/actions), which the entire `build > upload > release` process is fully automated and there is no intervention. Additional `SHA256` hash sum for each build file was also generated during the build process and included in release notes. Workflow configuration code is in `.github/workflows` directory in repository, and build log can be viewed from `Workflows` in [Actions](https://github.com/s-victor/TinyPedal/actions) page. As long as the build files are downloaded from [Releases page](https://github.com/s-victor/TinyPedal/releases) with matching `SHA256` hash sum, those files are clean and safe to use.
 
@@ -29,12 +39,6 @@ However there are some VR programs capable of projecting application windows int
 ### Q: Track map is not shown in Track map Widget or Navigation Widget?
 Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by Mapping Module, make sure it is enabled.
 
-### Q: How to increase widget size?
-The size of most widgets is determined by `font size` option in each of widget's setting, where increase `font size` will also increase widget size. It is also possible to adjust font size for all widgets at once by using `Global Font Override` dialog from main `Config` menu. Note, there are some widgets are not affected by font size, but by special display size options which can be found in widget's `Config` dialog.
-
-### Q: How to update old TinyPedal version to newer version (or downgrade to old version)?
-Just extra all contents that are inside TinyPedal folder from a newer released ZIP file into a previous version of TinyPedal folder and override same files; the same thing can also be done to downgrade a newer version to old one. Note, a newer released version will auto-update old user setting and add new setting after first-time loading. It may still be a good idea to manually backup old setting before updating.
-
 
 ## rFactor 2 & Le Mans Ultimate
 
@@ -52,8 +56,8 @@ For `rFactor 2`, in game `Settings` -> `Gameplay` page, find `Plugins` section a
 For `Le Mans Ultimate`, user may have to manually enable plugin by editing `CustomPluginVariables.JSON` file (set `" Enabled"` value to `1` ) under `Le Mans Ultimate\UserData\player` folder. After plugin enabled, must restart game to take effect.
 3. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
-### Q: Why some telemetry data is not displayed (or returns 0) for some vehicle mods?
-Some vehicle mods have certain telemetry data output disabled in mod file, which the data is not accessible from game API, hence it is not possible to display the data.
+### Q: Why some telemetry data is not displayed (or returns 0) from some vehicles?
+Some vehicles (such as DLC) have certain telemetry data disabled from game API outputs for various reasons, which is not available for displaying.
 
 ### Q: Why Damage Widget cannot show detached Front/Rear Wings or other loose parts?
 RF2 API only provides a generic detached-parts detection boolean value, which returns `True` if any parts were detached. It cannot tell which parts were lost. So in order to avoid confusion, detached parts display is not provided.
