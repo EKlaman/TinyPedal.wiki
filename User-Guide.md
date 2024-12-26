@@ -309,7 +309,7 @@ Remember main window last position.
 Show confirmation dialog for enabling or disabling all widgets or modules. This option is enabled by default.
 
     enable_auto_load_preset
-Enable `Auto load preset` system to allow auto loading user-defined game-specific preset depends on active game (currently supports RF2 and LMU).
+Enable `Auto load preset` system to allow auto loading user-defined game-specific preset depends on active game (currently supports `RF2` and `LMU`).
 
 Auto loading preset is triggered when a new or different game is started & active. Auto loading will only trigger once per game change. A preset must be tagged as `primary` for specific game before it can be auto loaded, see `Preset management` section for details.
 
@@ -413,7 +413,7 @@ Set API name for accessing data from supported API.
 Set access mode for API. Mode value `0` uses copy access and additional data check to avoid data desynchronized or interruption issues. Mode value `1` uses direct access, which may result data desynchronized or interruption issues. Default mode is copy access.
 
     process_id
-Set process ID string for accessing API from server. Currently this option is only relevant to RF2.
+Set process ID string for accessing API from server. Currently this option is only relevant to `RF2`.
 
     enable_active_state_override
 Set `true` to enable `active state` manual override.
@@ -428,7 +428,7 @@ Set `true` to enable `player index` manual override.
 Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to max number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
 
     character_encoding
-Set character encoding for displaying text in correct encoding. Available encoding: `UTF-8`, `ISO-8859-1`. Default encoding is `UTF-8`, which works best in LMU game. Note, `UTF-8` may not work well for some Latin characters in RF2, try use `ISO-8859-1` instead.
+Set character encoding for displaying text in correct encoding. Available encoding: `UTF-8`, `ISO-8859-1`. Default encoding is `UTF-8`, which works best in `LMU` game. Note, `UTF-8` may not work well for some Latin characters in `RF2`, try use `ISO-8859-1` instead.
 
 
 ## Units and symbols
@@ -765,10 +765,10 @@ Enable relative module.
 Enable RestAPI module.
 
     url_host*
-Set RF2 or LMU Rest API host address. Default is `localhost`.
+Set `RF2` or `LMU` Rest API host address. Default is `localhost`.
 
     url_port*
-Set port for host address. The port value for RF2 is `5397`, and `6397` for LMU.
+Set port for host address. The default port value for `RF2` is `5397`, and `6397` for `LMU`.
 
     connection_timeout
 Set connection timeout duration in seconds. Value range in `0.5` to `10`. Default is `1` second.
@@ -857,6 +857,9 @@ Show both front and rear bias. Default is `false`.
     show_percentage_sign
 Set `true` to show percentage sign for brake bias value.
 
+    show_baseline_bias_delta
+Show delta between current and baseline brake bias, which can be useful for keeping track of brake bias changes easier during a long race. Baseline brake bias is automatically set (and reset) while vehicle is stationary in pit lane.
+
     show_brake_migration
 Show real-time brake migration change, as commonly seen in LMH and LMDh classes.
 
@@ -928,7 +931,7 @@ Set duration (seconds) for highlighting average brake temperature from previous 
 ## Brake wear
 **This widget displays brake wear info.**
 
-Important note: Brake wear data is currently only available on LMU. RF2 currently doesn't provide brake wear data. Depends on vehicle, brake may or may not have noticeable wear.
+Important note: Brake wear data is currently only available on `LMU`. `RF2` currently doesn't provide brake wear data. Depends on vehicle, brake may or may not have noticeable wear.
 
     layout
 2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
@@ -944,8 +947,8 @@ Manually set millimeter thickness threshold at brake failure, this setting affec
 Note, brake failure thickness threshold data is not available from game API, it may require testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
 
 Some reference brake failure thickness threshold:
-Hypercar and P2 classes in LMU usually have `25`mm brake failure threshold.
-GTE class in LMU usually has `30`mm brake failure threshold.
+Hypercar and P2 classes in `LMU` usually have `25`mm brake failure threshold.
+GTE & LMGT3 class in `LMU` usually has `30`mm brake failure threshold.
 
     show_remaining
 Show total remaining brake in percentage that changes color according to wear.
@@ -1027,7 +1030,7 @@ This value holds the total distance (meters) that local player has driven. Accep
 5. Totaled suspension (default damage range: 80% - 100%, default color: blue).
 6. Wheel detached (default color: black).
 
-Note, body aero integrity and suspension damage display is only available for LMU.
+Note, body aero integrity and suspension damage display is only available for `LMU`.
 
     display_margin
 Set display margin in pixels.
@@ -1456,8 +1459,18 @@ Set reference circle line width in pixels.
 ## Fuel
 **This widget displays fuel usage info.**
 
-    *end
-Estimated remaining fuel reading at the end of current stint before pit.
+Differences between `relative` and `absolute` refueling:
+
+* Relative refueling value shows total amount `additional` fuel required to finish the remaining race length, which matches `relative refueling` mechanism (amount to add on top of remaining fuel in tank) in `RF2`.
+
+* Absolute refueling value shows absolute total amount fuel required to finish the remaining race length, which matches `absolute refueling` mechanism (amount total fuel to fill tank up to) in `LMU`.
+
+Also see `estimated laps` display option in `Session Widget` that can be used for `absolute refueling`.
+
+---
+
+    show_absolute_refueling
+Show absolute refueling value instead of relative refueling when enabled. Note, `+` or `-` sign is not displayed with absolute refueling.
 
     *remain
 Remaining fuel reading.
@@ -1470,6 +1483,9 @@ Estimated fuel consumption reading, which is calculated from last-valid-lap fuel
 
     *delta
 Estimated delta fuel consumption reading. Positive value indicates an increase in consumption, while negative indicates a decrease in consumption.
+
+    *pits
+Estimate number of pit stop counts when making a pit stop at end of current stint. Any non-zero decimal places would be considered for an additional pit stop.
 
     *early
 Estimate number of pit stop counts when making an early pit stop at end of current lap. This value can be used to determine whether an early pit stop is worth performing comparing to `pits` value.
@@ -1489,8 +1505,8 @@ Estimated minutes reading that current fuel can last.
     *save
 Estimated fuel consumption reading for one less pit stop.
 
-    *pits
-Estimate number of pit stop counts when making a pit stop at end of current stint. Any non-zero decimal places would be considered for an additional pit stop.
+    *end
+Estimated remaining fuel reading at the end of current stint before pit.
 
     bar_width
 Set each column width, value in chars, such as 10 = 10 chars. Default is `5`. Minimum width is limited to `3`.
@@ -1669,19 +1685,22 @@ Set size of instrument icon in pixel. Minimum value is limited to `16`.
 2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
     show_headlights
-Show Headlights state.
+Show headlights state.
 
     show_ignition
-Show Ignition & Starter state.
+Show engine ignition, starter, stalling state.
+
+    stalling_rpm_threshold
+Set RPM threshold for triggering engine stalling warning. Default is `100` RPM.
 
     show_clutch
-Show Auto-Clutch state.
+Show auto-clutch and clutch state.
 
     show_wheel_lock
-Show Wheel Lock state.
+Show wheel lock state.
 
     show_wheel_slip
-Show Wheel Slip state.
+Show wheel slip state.
 
     wheel_lock_threshold
 Set percentage threshold for triggering wheel lock warning under braking. `0.3` means 30% of tyre slip ratio.
@@ -2053,10 +2072,10 @@ Set custom garage status text which shows when driver is in garage.
 Show tyre compound index (front/rear).
 
     show_pitstop_count
-Show each driver's pitstop count.
+Show each driver's pit stop count and penalty count if available. Note, when a driver accumulates one or more penalties, this column will show the number of penalties in negative value with purple (default) background to distinguish from number of pit stops.
 
     show_pit_request
-Show pit request color indicator on pitstop count column.
+Show pit request color indicator on pit stop count column.
 
     show_vehicle_in_garage
 Show vehicles parked in garage stall. Default is `false`. Note, local player is always displayed.
@@ -2112,17 +2131,13 @@ See `TIME` or `LAPS` type race example usages below for details.
 
 **Important notes**
 
-* Predication accuracy depends on many variables and is meant for final stint estimate. Such as laptime pace, pit time, penalties, weather condition, safety car, yellow flag, can all affect predication accuracy. It requires at least 2-3 laps to get sensible readings, and more laps to have better accuracy. **Do not expect accurate readings or plan fuel strategy from first few laps.**
+* Predication accuracy depends on many variables and is meant for final stint estimate. Such as laptime pace, pit time, penalties, weather condition, safety car, yellow flag, can all affect predication accuracy. It requires at least 2-3 laps to get sensible readings, and more laps to have better accuracy.
 
 * `Final lap progress` values will not be displayed if no corresponding valid lap time pace data found, which requires at least 1 or 2 laps to record. If local player is the leader, then all values from leader's row will not be displayed. Refilling values will not be displayed during formation lap for the reasons mentioned in first note.
 
 * Refilling estimate calculation is different between `TIME` and `LAPS` type races, make sure to look at the correct value, check out `example usage` below for details.
 
-* `LMU` currently uses `absolute-refueling` mechanism (how much `total` fuel to fill tank up to), as opposite to relative fuel (how much to `add` on top of remaining fuel in tank). This means user has to manually add up both `remaining` and `refuel/refill` values for total fuel/energy refill.
-
-* This widget is meant for used in complex and endurance race situations. To avoid human error, it is necessary to have a good understanding of this widget and practicing proficiency before attempting to use any provided data in actual race. Once with enough practicing, it should be fairly easy to make the most out of it.
-
-* **Avoid using this widget if unfamiliar or unsure any of the usage or data it provides.**
+* `LMU` currently uses `absolute refueling` mechanism (amount `total` fuel to fill tank up to), as opposite to relative fuel (amount to `add` on top of remaining fuel in tank). User can enabled `show_absolute_refilling` option to display total amount fuel/energy required (including fuel/energy in tank) to finish race.
 
 ---
 
@@ -2198,6 +2213,9 @@ Note, initial laptime pace is always based on leader's session personal best lap
     leader_laptime_pace_margin
 Set additional margin for current laptime that cannot exceed the sum of `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
 
+    show_absolute_refilling
+Show absolute refilling value instead of relative refilling when enabled. Note, `+` or `-` sign is not displayed with absolute refilling.
+
     show_extra_refilling
 Show readings of extra refilling row below `local player's refilling` row. Each extra refilling value equals `extra laps of consumption` plus `local player's refilling` value of same column. Those values save the trouble from manual calculation in case there will be extra laps.
 
@@ -2217,7 +2235,7 @@ Set predication pit time for leader or local player.
 **This widget displays visualized ride height info.**
 
     ride_height_max_range
-Set visualized maximum ride height range (millimeter).
+Set visualized maximum ride height display range (millimeter).
 
     rideheight_offset*
 Set ride height offset for bottoming indicator. Value in millimeters, but without decimal place.
@@ -2258,8 +2276,23 @@ Show current system clock time.
     system_clock_format
 Set clock format string. To show seconds, add `%S`, such as `%H:%M:%S %p`. See [link](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) for full list of format codes.
 
-    show_session_timer
-Show session timer, accuracy may be limited by specific sim API.
+    show_session_time
+Show total remaining session time.
+
+    show_estimated_laps
+Show estimated total remaining laps (from current lap position towards finish line) based on total remaining session time and local player's lap time pace. This value can be used for adjusting absolute refueling.
+
+Note, this is the same value that used for calculating estimated refueling value in Fuel Module. As with estimation, there may be a margin of error of one lap, and may be affected by other variables such as those mentioned in `Relative finish order` widget.
+
+
+## Slip ratio
+**This widget displays visualized slip ratio info.**
+
+    slip_ratio_optimal_range
+Set optimal slip ratio range (percentage) for optimal and critical slip ratio color indication, value range in `0` to `100`. Default is `30` percent.
+
+    slip_ratio_max_range
+Set visualized maximum slip ratio display range (percentage), value range in `10` to `100`. Default is `50` percent.
 
 
 ## Speedometer
@@ -2417,7 +2450,7 @@ Set the minimum stint time threshold in minutes for updating stint history. This
 **This widget displays visualized suspension position info.**
 
     position_max_range
-Set visualized maximum suspension position range (millimeter).
+Set visualized maximum suspension position display range (millimeter).
 
 
 ## System performance
@@ -2498,7 +2531,13 @@ Show start line mark.
 Show sector line mark.
 
     show_vehicle_standings
-Show vehicle standings info on track map.
+Show vehicle standings info on track map. Note, if `enable_multi_class_styling` is enabled, position in class will be displayed for each vehicle class instead.
+
+    enable_multi_class_styling
+Shows vehicles in multi-class color styles on map instead.
+
+Note, while multi-class styling is enabled, following color styles will not be displayed:
+`vehicle_color_player`, `vehicle_color_leader`, `vehicle_color_same_lap`, `vehicle_color_laps_ahead`, `vehicle_color_laps_behind`.
 
 
 ## Track notes
@@ -2713,8 +2752,11 @@ Set warning threshold for estimated tyre lifespan in minutes. Default is `5` lap
 ## Virtual energy
 **This widget displays virtual energy usage info. Most options are inherited from fuel widget, with some additions noted below.**
 
+    show_absolute_refilling
+Show absolute refilling value instead of relative refilling when enabled. Note, `+` or `-` sign is not displayed with absolute refilling.
+
     *ratio
-Show fuel ratio between estimated fuel and energy consumption, which can help balance fuel and energy usage, as well as providing refueling reference for adjusting pitstop `Fuel ratio` during race.
+Show fuel ratio between estimated fuel and energy consumption, which can help balance fuel and energy usage, as well as providing refueling reference for adjusting pit stop `Fuel ratio` during race.
 
     *bias
 Show fuel bias (estimated laps difference) between fuel and virtual energy. Positive value means more laps can be run on fuel than energy; in other words, energy is drained faster than fuel. General speaking, it is a good idea to keep bias close to `0.0` so that fuel and energy drains at same pace, and slightly towards positive side to avoid running out of fuel before energy does.
