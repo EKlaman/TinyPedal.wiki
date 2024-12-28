@@ -67,3 +67,42 @@ RF2 API only provides a generic detached-parts detection boolean value, which re
 
 ### Q: Why Damage Widget sometimes show slightly different damage status than in-game HUD?
 This is normal behavior, the damage values reported by RF2 API are not 100% same as in-game HUD, which they sometimes report slightly different readings.
+
+
+## Absolute refueling vs. Relative refueling
+
+Relative refueling is the primary refueling mechanism as seen from `RF2` and other sim titles, while absolute refueling is an alternative mechanism currently used in `LMU`.
+
+Differences between relative and absolute refueling:
+
+* Relative refueling value shows total amount additional fuel required to finish the remaining race length, which matches relative refueling mechanism in `RF2`: amount additional fuel to add on top of remaining fuel in tank.
+
+* Absolute refueling value shows absolute total amount fuel required to finish the remaining race length, which matches absolute refueling mechanism in `LMU`: amount total fuel to fill tank up to. 
+
+### Q: How to enable absolute refueling display in Fuel Widget or Virtual energy Widget?
+
+Absolute refueling display is currently supported in `Fuel Widget`, `Relative finish order Widget`, and `Virtual energy Widget`. To enable absolute refueling display, simply toggle on `show_absolute_refueling` or `show_absolute_refilling` options in those widgets.
+
+### Q: Why is absolute refueling value constantly decreasing while more lap distance is traveled?
+
+Unlike relative refueling, absolute refueling shows the total amount fuel required to finish the remaining race length. When more lap distance is traveled (as more race length completed), there is less remaining race length to be done, so is less absolute total amount fuel value displayed. And absolute refueling value will never go below zero, unlike relative refueling value that excludes the fuel in tank and can be negative.
+
+### Q: How to setup absolute refueling while driving?
+
+Adjusting refueling level according to absolute refueling value displayed on Fuel or Virtual energy Widget at beginning of current lap before going into pit. When approaching pit entry or pit spot, make one `final adjustment` to refueling level according to current absolute refueling value, which would be only a few clicks away. And it's fine without doing that `final adjustment`, as it will be only an extra lap of fuel to carry at most.
+
+**Important note**: refueling values displayed on `Fuel Widget` and `Virtual energy Widget` only concern local player's lap time pace and progression, while race leader's lap time pace and progression may affect whether there will be an extra final lap after race timer stops. For this reason, a specially designed widget called `Relative finish order Widget` is provided, which can be used to predict final lap progression and extra lap chances between local player and race leader, with multi-class and pit stop duration taken into consideration. See `Relative finish order` section in `User Guide` for detailed explanation.
+
+### Q: How to know if there is more pit stop and refueling required with absolute refueling since the value cannot be negative?
+
+The easiest way is by checking `pits` column in Fuel or Virtual energy Widget, which indicates amount pit stops required if making a pit stop at the end of current stint; or `early` column, which indicates amount pit stops required if making a pit stop at the end of current lap. See `Fuel` section in `User Guide` for detailed explanation.
+
+Another way is by comparing `remaining fuel` value with `absolute refueling` value. If `absolute refueling` value is higher than `remaining fuel` value, then additional pit stops and refueling is required.
+
+### Q: Why not show estimated amount absolute refueling value at the end of current lap (or stint)?
+
+Because every track has pit lane entry position located at different track sections, some pit lane entries are close to finish line, while others may be far away from finish line. The entry position differences could result huge amount margin of errors, and not accurate for absolute refueling.
+
+For example, Sebring circuit (WEC configuration) has pit entry located at roughly `28%` (4200m) of the track length (5800m) from finish line, which means each pit stop refueling requires an additional of `28%` lap of fuel in order to reach finish line. If one refuels according to the end of lap estimates, he will lose that `28%` lap of fuel that is vital for finishing the race.
+
+As such, showing absolute refueling value at the end of current lap is inaccurate. While it is possible to add additional options for manually configure and add the missing `28%` fuel into absolute refueling display for this particular track, it will not work for other tracks that has different pit entry positions. Those additional options or displays may only bring unnecessary confusion and distractions, and not suitable under complicated situations as based on some testing results, which is why they are not provided.
