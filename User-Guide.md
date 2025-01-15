@@ -305,6 +305,9 @@ Minimize to tray when user clicks `X` close button.
     remember_position
 Remember main window last position.
 
+    remember_size
+Remember main window last size.
+
     show_confirmation_for_batch_toggle
 Show confirmation dialog for enabling or disabling all widgets or modules. This option is enabled by default.
 
@@ -325,7 +328,10 @@ Set minimum refresh rate limit for widget and module in milliseconds. This optio
 Set maximum retry attempts for preset saving. Default value is `10`. Minimum value is limited to `3` maximum attempts. Note, each attempt has a roughly 50ms delay. If all saving attempts failed, saving will be aborted, and old preset file will be restored to avoid preset file corruption.
 
     position_x, position_y
-Define main window position on screen in pixels. Those values will be auto updated and saved.
+Define main window position on screen in pixels. Those values will be auto updated and saved while `remember_position` option is enabled.
+
+    window_width, window_height
+Define main window size on screen in pixels. Those values will be auto updated and saved while `remember_size` option is enabled.
 
 
 ## Compatibility
@@ -688,7 +694,7 @@ Set number of samples for delta data smoothing calculation using exponential mov
 Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set `1` to disable averaging. Note, initial laptime pace is always based on player's all time personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
 
     laptime_pace_margin
-Set additional margin for current laptime that cannot exceed the sum of `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
+Set additional margin for laptime pace that cannot exceed the sum of previous `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
 
 
 ## Energy
@@ -1261,7 +1267,7 @@ Show turbo pressure.
 Show engine RPM.
 
     show_rpm_maximum
-shows maximum engine RPM (rev limit).
+Show maximum engine RPM (rev limit).
 
     show_torque
 Show engine torque.
@@ -1991,7 +1997,7 @@ Show average front & rear ride height difference in millimeters.
 Highlight player row with customizable specific color.
 
     show_lap_difference
-Show different font color based on lap difference between player and opponents. Note, this option will override `font_color` setting from `position`, `driver name`, `vehicle name`, `time gap`.
+Show different font color based on lap difference between player and opponents. Note, this option will override `font_color` setting from `position`, `driver name`, `vehicle name`.
 
     font_color_same_lap, font_color_laps_ahead, font_color_laps_behind
 Set font color for lap difference. Note, `font_color_laps_ahead` & `font_color_laps_behind` applies to race session only.
@@ -2038,8 +2044,17 @@ Set maximum brand logo display width in pixels. Note, maximum brand logo display
     show_time_gap
 Show relative time gap between player and opponents.
 
+    show_time_gap_sign
+Show plus or minus sign for time gap. `-` sign indicates opponent's relative position is in front of player, `+` sign indicates the opposite.
+
     time_gap_width
 Set time gap display width, value is in chars, 5 = 5 chars wide.
+
+    show_highlighted_nearest_time_gap
+Show highlighted color on opponents within nearest time gap threshold.
+
+    nearest_time_gap_threshold_front, nearest_time_gap_threshold_behind
+Set nearest time gap threshold (in seconds) for opponent who is in front of or behind player. Default is `1` second for front, and `2` seconds for behind.
 
     show_laptime
 Show driver's last lap time & pit timer if available.
@@ -2211,7 +2226,7 @@ Set number of samples for average laptime pace calculation (EMA). Value range in
 Note, initial laptime pace is always based on leader's session personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
 
     leader_laptime_pace_margin
-Set additional margin for current laptime that cannot exceed the sum of `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
+Set additional margin for laptime pace that cannot exceed the sum of previous `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
 
     show_absolute_refilling
 Show absolute refilling value instead of relative refilling when enabled. Note, `+` or `-` sign is not displayed with absolute refilling.
@@ -2534,10 +2549,39 @@ Show sector line mark.
 Show vehicle standings info on track map. Note, if `enable_multi_class_styling` is enabled, position in class will be displayed for each vehicle class instead.
 
     enable_multi_class_styling
-Shows vehicles in multi-class color styles on map instead.
+Show vehicles in multi-class color styles on map instead.
 
 Note, while multi-class styling is enabled, following color styles will not be displayed:
 `vehicle_color_player`, `vehicle_color_leader`, `vehicle_color_same_lap`, `vehicle_color_laps_ahead`, `vehicle_color_laps_behind`.
+
+    show_position_in_class
+Show position in class while `enable_multi_class_styling` option is also enabled, otherwise this option has no effect.
+
+    show_pitout_prediction
+Show estimated pit out on-track position indication for each pit stop duration. Default indication shows `circle` with `pit stop duration` displayed above.
+
+Note, pit out position prediction is based on `delta best` data which scaled with player's latest `lap time pace` for accurate real-time position prediction under various track conditions. Pit out prediction requires both valid `track map` and `delta best` data to display. At least `one valid lap` for any car and track combo is required to display pit out prediction.
+
+For accurate prediction, the location of `pit out line` must be found first. And since each track has different pit out line location, it is required to `pit out` at least `once per session` to mark the correct pit out line location. This can be easily done by driving out of pit lane.
+
+    number_of_predication
+Set number of pit out predication to display. Value range is limited in `1` to `20`.
+
+    pitstop_duration_minimum
+Set pit stop duration (in seconds) of first predication.
+
+    pitstop_duration_increment
+Set each pit stop duration (in seconds) increment after previous predication. Default increment is `10` seconds.
+
+Note, each time when pit stop duration of the nearest predication exceeded current pit stop timer, the predication circle will be removed, and a new predication circle will be appended with pit stop duration increment after the last predication.
+
+    pitout_time_offset
+Set amount time offset (in seconds) for catching up with vehicle speed after pit out. Default is `3` seconds.
+
+Note, this value is important for accurate prediction, as initial vehicle speed is much slower after pit out, so extra time is needed for driver to catch up, and also affected by pit out line location. For most tracks, this extra time after pit out is roughly within `1` to `5` seconds.
+
+    show_pitstop_duration
+Show pit stop duration reading on top of each predication circle.
 
 
 ## Track notes
