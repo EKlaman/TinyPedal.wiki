@@ -56,6 +56,14 @@ For `rFactor 2`, in game `Settings` -> `Gameplay` page, find `Plugins` section a
 For `Le Mans Ultimate`, user may have to manually enable plugin by editing `CustomPluginVariables.JSON` file (set `" Enabled"` value to `1` ) under `Le Mans Ultimate\UserData\player` folder. After plugin enabled, must restart game to take effect.
 3. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
+### Q: Why temperature from Tyre Carcass Widget does not match LMU's multi-function display (MFD)?
+The tyre temperature displayed on `LMU` MFD is not `carcass temperature`, but it is the average `inner layer` temperature, and should not be confused with carcass temperature that shown on `Tyre Carcass` widget.
+
+To see the same tyre temperature readings as from `LMU` MFD, just enable `Tyre Inner Layer` widget, then manually disable `Show Inner Center Outer` option to show average inner layer temperature instead.
+
+### Q: Is it possible to show tyre compounds for left and right tyres separately?
+Currently the game API does not provide separate compound info for tyres on the same axle, so it is not possible to show left and right compounds separately. Due to this limitation, when set left tyre compound differently than right tyre, the API will only output and show compound info from left tyre.
+
 ### Q: Why some telemetry data is not displayed (or returns 0) from some vehicles?
 Some vehicles (such as DLC) have certain telemetry data disabled from game API outputs for various reasons, which is not available for displaying.
 
@@ -77,7 +85,7 @@ Differences between relative and absolute refueling:
 
 * Relative refueling value shows total amount additional fuel required to finish the remaining race length, which matches relative refueling mechanism in `RF2`: amount additional fuel to add on top of remaining fuel in tank.
 
-* Absolute refueling value shows absolute total amount fuel required to finish the remaining race length, which matches absolute refueling mechanism in `LMU`: amount total fuel to fill tank up to. 
+* Absolute refueling value shows absolute total amount fuel required to finish the remaining race length, which matches absolute refueling mechanism in `LMU`: amount total fuel to fill tank up to.
 
 ### Q: How to enable absolute refueling display in Fuel Widget or Virtual energy Widget?
 
