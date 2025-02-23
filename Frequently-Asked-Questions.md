@@ -98,6 +98,7 @@ Unlike relative refueling, absolute refueling shows the total amount fuel requir
 The simplified formulas for absolute and relative refueling are:
 
 `absolute refueling` = `total remaining laps` x `fuel consumption per lap`
+
 `relative refueling` = `total remaining laps` x `fuel consumption per lap` - `remaining fuel in tank`
 
 The only difference here is that relative refueling excludes remaining fuel in tank.
