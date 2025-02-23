@@ -95,6 +95,13 @@ Absolute refueling display is currently supported in `Fuel Widget`, `Relative fi
 
 Unlike relative refueling, absolute refueling shows the total amount fuel required to finish the remaining race length. When more lap distance is traveled (as more race length completed), there is less remaining race length to be done, so is less absolute total amount fuel value displayed. And absolute refueling value will never go below zero, unlike relative refueling value that excludes the fuel in tank and can be negative.
 
+The simplified formulas for absolute and relative refueling are:
+
+`absolute refueling` = `total remaining laps` x `fuel consumption per lap`
+`relative refueling` = `total remaining laps` x `fuel consumption per lap` - `remaining fuel in tank`
+
+The only difference here is that relative refueling excludes remaining fuel in tank.
+
 ### Q: How to setup absolute refueling while driving?
 
 Adjusting refueling level according to absolute refueling value displayed on Fuel or Virtual energy Widget at beginning of current lap before going into pit. When approaching pit entry or pit spot, make one `final adjustment` to refueling level according to current absolute refueling value, which would be only a few clicks away. And it's fine without doing that `final adjustment`, as it will be only an extra lap of fuel to carry at most.
