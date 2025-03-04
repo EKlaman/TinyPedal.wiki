@@ -258,8 +258,8 @@ Set logging output level. Supported values are:
   * `--log-level 2` outputs all log to both `console` and `tinypedal.log` file.
 
 Log location:
-  * On windows, `tinypedal.log` is located under APP root folder.
-  * On linux, `tinypedal.log` is located under `/home/.config/TinyPedal/` folder.
+  * On windows, `tinypedal.log` is located under `username\AppData\Roaming\TinyPedal` folder.
+  * On linux, `tinypedal.log` is located under `home/username/.config/TinyPedal` folder.
 
 Default logging output level is set on `1` if argument is not set.
 
