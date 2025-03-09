@@ -56,7 +56,7 @@ Customization can be done through various configuration dialogs and menus from m
 
 Brands preset can be customized by accessing `Vehicle brand editor` from `Tools` menu in main window. See [Vehicle brand editor](#vehicle-brand-editor) section for complete editing guide.
 
-`brands.json` file will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
+`brands.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
 
 ## Classes preset
@@ -64,7 +64,7 @@ Brands preset can be customized by accessing `Vehicle brand editor` from `Tools`
 
 Classes preset can be customized by accessing `Vehicle class editor` from `Tools` menu in main window. See [Vehicle class editor](#vehicle-class-editor) section for complete editing guide.
 
-`classes.json` file will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
+`classes.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
 
 ## Brakes preset
@@ -72,7 +72,7 @@ Classes preset can be customized by accessing `Vehicle class editor` from `Tools
 
 Brakes preset can be customized by accessing `Brake editor` from `Tools` menu in main window. See [Brake editor](#brake-editor) section for complete editing guide.
 
-`brakes.json` file will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
+`brakes.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
 
 ## Compounds preset
@@ -80,7 +80,7 @@ Brakes preset can be customized by accessing `Brake editor` from `Tools` menu in
 
 Compounds preset can be customized by accessing `Tyre compound editor` from `Tools` menu in main window. See [Tyre compound editor](#tyre-compound-editor) section for complete editing guide.
 
-`compounds.json` file will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
+`compounds.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
 
 ## Heatmap preset
@@ -88,7 +88,7 @@ Compounds preset can be customized by accessing `Tyre compound editor` from `Too
 
 Heatmap preset can be customized by accessing `Heatmap editor` from `Tools` menu in main window. See [Heatmap editor](#heatmap-editor) section for complete editing guide.
 
-`heatmap.json` file will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
+`heatmap.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
 
 # User files
@@ -134,7 +134,7 @@ Each sector position index is also stored in SVG file for finding sector coordin
 
 
 ## Pace notes
-`TinyPedal Pace Notes` file is stored as `TPPN` format (.tppn extension) under `TinyPedal\pacenotes` folder (default). Pace notes can be created or edited with `Track Notes Editor` from `Tools` menu in main window.
+`TinyPedal Pace Notes` file is stored as `TPPN` format (.tppn extension) under `TinyPedal\pacenotes` folder (default). Pace notes can be created or edited with [Track Notes Editor](#track-notes-editor) from `Tools` menu in main window.
 
 Pace notes files are mainly used for playback pace notes sounds for specific tracks.
 
@@ -142,7 +142,7 @@ To allow `auto notes loading` function to work, pace notes file name must match 
 
 
 ## Track notes
-`TinyPedal Track Notes` file is stored as `TPTN` format (.tptn extension) under `TinyPedal\tracknotes` folder (default). Track notes can be created or edited with `Track Notes Editor` from `Tools` menu in main window.
+`TinyPedal Track Notes` file is stored as `TPTN` format (.tptn extension) under `TinyPedal\tracknotes` folder (default). Track notes can be created or edited with [Track Notes Editor](#track-notes-editor) from `Tools` menu in main window.
 
 Track notes files are mainly used for displaying corner and section names for specific tracks, or providing additional info at specific track location while driving.
 
@@ -157,7 +157,7 @@ Note: TinyPedal does not provide brand logo image assets, it is up to user to pr
 How to prepare brand logo image:  
 1. Brand logo image should have all transparent borders cropped. For example, in `GIMP` this can be done by selecting `Image` > `Crop to Content`.
 2. Make sure image dimension is not too big, usually around 100 pixel width or height is good enough. Bigger dimension may consume more RAM or exceed maximum supported file size.
-3. Save image to `TinyPedal\brandlogo` folder, image filename must match corresponding `brand name` that defined in `Vehicle brand editor`. For cross-platform compatibility, filename matching is set to be case-sensitive, make sure filename has the same upper or lower case as set in `brand name`.
+3. Save image to `TinyPedal\brandlogo` folder, image filename must match corresponding `brand name` that defined in [Vehicle Brand Editor](#vehicle-brand-editor). For cross-platform compatibility, filename matching is set to be case-sensitive, make sure filename has the same upper or lower case as set in `brand name`.
 4. `Reload` preset to load newly added brand logo images for displaying in overlay.
 
 
@@ -354,16 +354,16 @@ To share user path across multiple copies of TinyPedal, user must set path to pl
 **Overlay options can be accessed from `Overlay` menu in main window, or from tray icon menu.**
 
     fixed_position
-Check whether widget is locked at startup. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+Check whether widget is locked at startup. This setting can be toggled from tray icon menu.
 
     auto_hide
-Check whether auto hide is enabled. This setting can be toggled from tray icon menu. Valid value: `true`, same as `1`. `false`, same as `0`.
+Check whether auto hide is enabled. This setting can be toggled from tray icon menu.
 
     enable_grid_move
 Enable grid-snap effect while moving widget for easy alignment and repositioning.
 
     vr_compatibility
-Enable widget visibility as windows on taskbar in order to be used in VR via APPs such as `OpenKneeboard`. Valid value: `true`, same as `1`. `false`, same as `0`. Non-VR user should not enable this option.
+Enable widget visibility as windows on taskbar in order to be used in VR via APPs such as `OpenKneeboard`. Non-VR user should not enable this option.
 
 
 ## Shared memory API
@@ -384,7 +384,7 @@ Set access mode for API. Mode value `0` uses copy access and additional data che
 Set process ID string for accessing API from server. Currently this option is only relevant to `RF2`.
 
     enable_active_state_override
-Set `true` to enable `active state` manual override.
+Set `true` to enable `active state` manual override. While enabled, `state overriding` notification will be shown on API status bar from main window.
 
     active_state
 This option overrides local player on-track status check, and updates or stops overlay and data processing accordingly. Set `true` to activate state. Set `false` to deactivate state. This option works only when `enable_active_state_override` enabled.
@@ -443,7 +443,7 @@ Set font weight to replace `font_weight` setting of all widgets. Default selecti
 ## Spectate mode
 **Spectate mode can be accessed from `Spectate` tab in main window.**
 
-Click `Enabled` or `Disabled` button to toggle spectate mode on and off. Note, spectate mode can also be enabled by setting `enable_player_index_override` option to `true` in `Shared Memory API` config.
+Click `Enabled` or `Disabled` button to toggle spectate mode on and off. Note, spectate mode can also be enabled by setting `enable_player_index_override` option to `true` in [Shared Memory API](#shared-memory-api) config.
 
 While Spectate mode is enabled, `double-click` on a player name in the list to access telemetry data and overlay readings from selected player; alternatively, select a player name and click `Spectate` button. Current spectating player name is displayed on top of player name list.
 
@@ -455,7 +455,7 @@ Click `Refresh` button to manually refresh player name list.
 ## Pace notes playback
 **Pace notes playback control panel can be accessed from `Pace Notes` tab in main window.**
 
-Note, `Notes Module` must be enabled to allow pace notes playback.
+Note, [Notes Module](#notes-module) must be enabled to allow pace notes playback.
 
 Click `Playback Enabled` or `Playback Disabled` button to quickly enable or disable pace notes playback. Disabling this option does not affect `Notes Module` or `Pace notes Widget`.
 
@@ -483,7 +483,7 @@ Enable `Manually Select Pace Notes File` check box to disable auto-file-name mat
 
 On the left side is calculation panel, which handles `fuel` and `virtual energy` usage calculation and results display.
 
-Fuel value and unit symbol depend on `Fuel Unit` setting from `Units and symbols` config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage. Note, after changed `Fuel Unit` setting, it is required to close and reopen `Fuel calculator` in order to update units info for calculation.
+Fuel value and unit symbol depend on `Fuel Unit` setting from [Units and symbols](#units-and-symbols) config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage. Note, after changed `Fuel Unit` setting, it is required to close and reopen `Fuel calculator` in order to update units info for calculation.
 
 On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption`, `battery drain`, `battery regen`, `tank capacity` data from [consumption history](#consumption-history) data.
 Invalid lap time or consumption data is highlighted in red.
@@ -633,7 +633,7 @@ To remove a brand name, select a vehicle name and click `Delete` button.
 
 To batch replace name, click `Replace` button.
 
-To reset all brands setting to default, click `Reset` button; or manually delete `brands.json` file.
+To reset all brands setting to default, click `Reset` button; or manually delete `brands.json` preset.
 
 
 ## Vehicle class editor
@@ -653,7 +653,7 @@ To sort class name in orders, click `Sort` button.
 
 To remove class, select one or more rows and click `Delete`.
 
-To reset all classes setting to default, click `Reset` button; or manually delete `classes.json` file.
+To reset all classes setting to default, click `Reset` button; or manually delete `classes.json` preset.
 
 
 ## Brake editor
@@ -673,7 +673,7 @@ To sort brake name in orders, click `Sort` button.
 
 To remove brake, select one or more rows and click `Delete`.
 
-To reset all brakes setting to default, click `Reset` button; or manually delete `brakes.json` file.
+To reset all brakes setting to default, click `Reset` button; or manually delete `brakes.json` preset.
 
 
 ## Tyre compound editor
@@ -695,7 +695,7 @@ To remove tyre compound, select one or more rows and click `Delete`.
 
 To batch replace name, click `Replace` button.
 
-To reset all tyre compounds setting to default, click `Reset` button; or manually delete `compounds.json` file.
+To reset all tyre compounds setting to default, click `Reset` button; or manually delete `compounds.json` preset.
 
 
 ## Heatmap editor
@@ -725,9 +725,9 @@ To reset selected heatmap preset, click `Reset` button. Note: only built-in pres
 
 To assign a heatmap preset to specific widget, select corresponding `heatmap name` in widget config dialog.
 
-In case of errors found in `heatmap.json` file, the APP will automatically fall back to built-in default heatmap preset.
+In case of errors found in `heatmap.json` preset, the APP will automatically fall back to built-in default heatmap preset.
 
-To restore all heatmap settings back to default, just delete `heatmap.json` file.
+To restore all heatmap settings back to default, just delete `heatmap.json` preset.
 
 
 ## Track map viewer
@@ -951,7 +951,7 @@ Set time delay in seconds to retry connection. Value range in `0` to `60`. Defau
 Enable sectors module.
 
     enable_all_time_best_sectors
-Calculate sectors timing based on all time best sectors and affects `Sectors Widget` display. This option is enabled by default. Set `false` to calculate sectors timing from current session only. Note, both session best and all time best sectors data are saved no matter the setting.
+Calculate sectors timing based on all time best sectors and affects [Sectors](#sectors) widget display. This option is enabled by default. Set `false` to calculate sectors timing from current session only. Note, both session best and all time best sectors data are saved no matter the setting.
 
 
 ## Stats module
@@ -1098,7 +1098,7 @@ Set percentage threshold for counting wheel lock duration under braking. `0.3` m
 Enable automatically heatmap style matching for specific brakes defined in `brakes.json` preset. This option applies matching heatmap style to front and rear brakes separately.
 
     heatmap_name
-Set heatmap preset name that is defined in `heatmap.json` file. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
+Set heatmap preset name that is defined in `heatmap.json` preset. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
 
     swap_style
 Swap heatmap color between font and background color.
@@ -1131,7 +1131,7 @@ Note, brake maximum thickness (for percentage wear calculation) is retrieved at 
 
 **Notes to brake failure thickness:**
 
-Brake failure thickness is millimeter thickness threshold at brake failure, which affects brake wear calculation accuracy, and can be customized for specific vehicle class in `Brake editor`.
+Brake failure thickness is millimeter thickness threshold at brake failure, which affects brake wear calculation accuracy, and can be customized for specific vehicle class in [Brake editor](#brake-editor).
 
 For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, then `effective thickness` is `40 - 25 = 15mm`.
 
@@ -2159,7 +2159,7 @@ Set distance circle line width in pixels.
 Auto hides radar display when no nearby vehicles.
 
     auto_hide_in_private_qualifying
-Auto hides radar in private qualifying session, requires both `auto_hide` and `RestAPI Module` enabled.
+Auto hides radar in private qualifying session, requires both `auto_hide` and [RestAPI Module](#restapi-module) enabled.
 
     auto_hide_time_threshold
 Set amount time(unit second) before triggering auto hide. Default is `1` second. Note, this option has no effect while `enable_radar_fade` is enabled.
@@ -2263,7 +2263,7 @@ Show driver's position standing in class.
 Show vehicle class categories. Class name and color are fully customizable, see [Vehicle class editor](#vehicle-class-editor) section for details.
 
     show_random_color_for_unknown_class
-Show random color for unknown class name that is not defined in `classes.json`.
+Show random color for unknown class name that is not defined in `classes.json` preset.
 
     class_width
 Set class name display width, value is in chars, 4 = 4 chars wide.
@@ -2493,7 +2493,7 @@ Show total remaining session time.
     show_estimated_laps
 Show estimated total remaining laps (from current lap position towards finish line) based on total remaining session time and local player's lap time pace. This value can be used for adjusting absolute refueling.
 
-Note, this is the same value that used for calculating estimated refueling value in Fuel Module. As with estimation, there may be a margin of error of one lap, and may be affected by other variables such as those mentioned in `Relative finish order` widget.
+Note, this is the same value that used for calculating estimated refueling value in Fuel Module. As with estimation, there may be a margin of error of one lap, and may be affected by other variables such as those mentioned in [Relative finish order](#relative-finish-order) widget.
 
 
 ## Slip ratio
@@ -2710,7 +2710,7 @@ Show personal current session best lap time.
 Show personal current stint best lap time.
 
     show_average_pace
-Show personal current average lap time pace, this reading is also used in real-time fuel calculation. Note, additional `average lap time pace` calculation setting can be found in `Delta Module` config. After ESC or session ended, lap time pace reading will be reset, and aligned to `all time personal best lap time` if available.
+Show personal current average lap time pace, this reading is also used in real-time fuel calculation. Note, additional `average lap time pace` calculation setting can be found in [Delta Module](#delta-module) config. After ESC or session ended, lap time pace reading will be reset, and aligned to `all time personal best lap time` if available.
 
 
 ## Track map
@@ -2886,7 +2886,7 @@ Enable automatically heatmap style matching for specific tyre compounds defined 
 Note, separate compounds info for tyres on the same axle is not available from game API, which currently it is not possible to show left and right compounds separately.
 
     heatmap_name
-Set heatmap preset name that is defined in `heatmap.json` file. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
+Set heatmap preset name that is defined in `heatmap.json` preset. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
 
     show_degree_sign
 Set `true` to show degree sign for each temperature value.
@@ -2916,7 +2916,7 @@ Enable automatically heatmap style matching for specific tyre compounds defined 
 Note, separate compounds info for tyres on the same axle is not available from game API, which currently it is not possible to show left and right compounds separately.
 
     heatmap_name
-Set heatmap preset name that is defined in `heatmap.json` file. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
+Set heatmap preset name that is defined in `heatmap.json` preset. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
 
     swap_style
 Swap heatmap color between font and background color.
@@ -2954,7 +2954,7 @@ Enable automatically heatmap style matching for specific tyre compounds defined 
 Note, separate compounds info for tyres on the same axle is not available from game API, which currently it is not possible to show left and right compounds separately.
 
     heatmap_name
-Set heatmap preset name that is defined in `heatmap.json` file. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
+Set heatmap preset name that is defined in `heatmap.json` preset. Note, this option has no effect while `enable_heatmap_auto_matching` is enabled.
 
     swap_style
 Swap heatmap color between font and background color.
