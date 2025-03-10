@@ -10,8 +10,8 @@ TinyPedal stores global user configuration in `config.json` file, which is used 
 Available settings:  
 * `Application`, can be accessed from `Config` menu in main window, see [Application](#application) section for details.
 * `Compatibility`, can be accessed from `Config` menu in main window, see [Compatibility](#compatibility) section for details.
-* `User path`, can be accessed from `Config` menu in main window, see [User path](#user-path) section for details.
-* `Auto load preset`, can be accessed from `Preset` tab in main window, see [Preset management](#preset-management) section for details.
+* `User path`, can be accessed from `Config` menu in main window, see [User Path](#user-path) section for details.
+* `Auto load preset`, can be accessed from `Preset` tab in main window, see [Preset Management](#preset-management) section for details.
 
 
 # Preset management
@@ -54,7 +54,7 @@ Customization can be done through various configuration dialogs and menus from m
 ## Brands preset
 **Brands preset is used for customizing brand name that matches specific vehicle name.**
 
-Brands preset can be customized by accessing `Vehicle brand editor` from `Tools` menu in main window. See [Vehicle brand editor](#vehicle-brand-editor) section for complete editing guide.
+Brands preset can be customized by accessing `Vehicle brand editor` from `Tools` menu in main window. See [Vehicle Brand Editor](#vehicle-brand-editor) section for complete editing guide.
 
 `brands.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
@@ -62,7 +62,7 @@ Brands preset can be customized by accessing `Vehicle brand editor` from `Tools`
 ## Classes preset
 **Classes preset is used for customizing class name and color that matches specific vehicle class.**
 
-Classes preset can be customized by accessing `Vehicle class editor` from `Tools` menu in main window. See [Vehicle class editor](#vehicle-class-editor) section for complete editing guide.
+Classes preset can be customized by accessing `Vehicle class editor` from `Tools` menu in main window. See [Vehicle Class Editor](#vehicle-class-editor) section for complete editing guide.
 
 `classes.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
@@ -70,7 +70,7 @@ Classes preset can be customized by accessing `Vehicle class editor` from `Tools
 ## Brakes preset
 **Brakes preset is used for customizing brake failure thickness and heatmap style that matches specific vehicle class.**
 
-Brakes preset can be customized by accessing `Brake editor` from `Tools` menu in main window. See [Brake editor](#brake-editor) section for complete editing guide.
+Brakes preset can be customized by accessing `Brake editor` from `Tools` menu in main window. See [Brake Editor](#brake-editor) section for complete editing guide.
 
 `brakes.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
@@ -78,7 +78,7 @@ Brakes preset can be customized by accessing `Brake editor` from `Tools` menu in
 ## Compounds preset
 **Compounds preset is used for customizing tyre compound symbol and heatmap style that matches specific tyre compound.**
 
-Compounds preset can be customized by accessing `Tyre compound editor` from `Tools` menu in main window. See [Tyre compound editor](#tyre-compound-editor) section for complete editing guide.
+Compounds preset can be customized by accessing `Tyre compound editor` from `Tools` menu in main window. See [Tyre Compound Editor](#tyre-compound-editor) section for complete editing guide.
 
 `compounds.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
@@ -86,7 +86,7 @@ Compounds preset can be customized by accessing `Tyre compound editor` from `Too
 ## Heatmap preset
 **Heatmap preset is used for customizing heatmap color that matches specific value range of telemetry data, such as brake and tyre temperature.**
 
-Heatmap preset can be customized by accessing `Heatmap editor` from `Tools` menu in main window. See [Heatmap editor](#heatmap-editor) section for complete editing guide.
+Heatmap preset can be customized by accessing `Heatmap editor` from `Tools` menu in main window. See [Heatmap Editor](#heatmap-editor) section for complete editing guide.
 
 `heatmap.json` preset will be generated and saved in `TinyPedal\settings` folder after first time launch of the APP.
 
@@ -98,35 +98,45 @@ TinyPedal generates and saves user session data in specific folders defined in `
 ## Driver stats
 Driver stats data is stored as `JSON` format (.stats extension) under `global user configuration` folder. Driver stats can be viewed with [Driver Stats Viewer](#driver-stats-viewer) from `Tools` menu in main window.
 
-Data recording is handled by [Stats module](#stats-module) in real-time.
+Data recording is handled by [Stats Module](#stats-module).
 
 
 ## Delta best
 Delta best data is stored as `CSV` format (.csv extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
+Data recording is handled by [Delta Module](#delta-module).
+
 
 ## Energy delta
 Energy delta data is stored as `CSV` format (.energy extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
+
+Data recording is handled by [Energy Module](#energy-module).
 
 
 ## Fuel delta
 Fuel delta data is stored as `CSV` format (.fuel extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
+Data recording is handled by [Fuel Module](#fuel-module).
+
 
 ## Consumption history
 Consumption history data is stored as `CSV` format (.consumption extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
-Consumption history file stores lap time and fuel consumption data per `track and vehicle class`, which can be loaded in [Fuel Calculator](#fuel-calculator). Up to 100 most recent lap entries are saved per `track and vehicle class`. Data recording is handled by [Fuel module](#fuel-module).
+Consumption history data stores lap time and fuel consumption data per `track and vehicle class`, which can be loaded in [Fuel Calculator](#fuel-calculator). Up to 100 most recent lap entries are saved per `track and vehicle class`. Data recording is handled by [Fuel Module](#fuel-module).
 
 
 ## Sector best
 Sector best data is stored as `CSV` format (.sector extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
+Data recording is handled by [Sectors Module](#sectors-module).
+
 
 ## Track map
 Track map is stored as `SVG` vector image format (.svg extension) under `TinyPedal\trackmap` folder (default). Track map can be viewed with [Track Map Viewer](#track-map-viewer) from `Tools` menu in main window.
 
-The SVG vector map file contains two coordinate paths:
+Data recording is handled by [Mapping Module](#mapping-module).
+
+The SVG vector map data contains two coordinate paths:
 * First is global x,y position path, used for drawing track map.
 * Second is corresponding track distance and elevation path, used for drawing elevation plot.
 
@@ -134,17 +144,17 @@ Each sector position index is also stored in SVG file for finding sector coordin
 
 
 ## Pace notes
-`TinyPedal Pace Notes` file is stored as `TPPN` format (.tppn extension) under `TinyPedal\pacenotes` folder (default). Pace notes can be created or edited with [Track Notes Editor](#track-notes-editor) from `Tools` menu in main window.
+`TinyPedal Pace Notes` data is stored as `TPPN` format (.tppn extension) under `TinyPedal\pacenotes` folder (default). Pace notes can be created or edited with [Track Notes Editor](#track-notes-editor) from `Tools` menu in main window.
 
-Pace notes files are mainly used for playback pace notes sounds for specific tracks.
+Pace notes data is mainly used for playback pace notes sounds for specific tracks.
 
 To allow `auto notes loading` function to work, pace notes file name must match same track map file name.
 
 
 ## Track notes
-`TinyPedal Track Notes` file is stored as `TPTN` format (.tptn extension) under `TinyPedal\tracknotes` folder (default). Track notes can be created or edited with [Track Notes Editor](#track-notes-editor) from `Tools` menu in main window.
+`TinyPedal Track Notes` data is stored as `TPTN` format (.tptn extension) under `TinyPedal\tracknotes` folder (default). Track notes can be created or edited with [Track Notes Editor](#track-notes-editor) from `Tools` menu in main window.
 
-Track notes files are mainly used for displaying corner and section names for specific tracks, or providing additional info at specific track location while driving.
+Track notes data is mainly used for displaying corner and section names for specific tracks, or providing additional info at specific track location while driving.
 
 To allow `auto notes loading` function to work, track notes file name must match same track map file name.
 
@@ -271,7 +281,7 @@ Show confirmation dialog for enabling or disabling all widgets or modules. This 
     enable_auto_load_preset
 Enable `Auto load preset` system to allow auto loading user-defined game-specific preset depends on active game (currently supports `RF2` and `LMU`).
 
-Auto loading preset is triggered when a new or different game is started and active. Auto loading will only trigger once per game change. A preset must be tagged as `primary` for specific game before it can be auto loaded. See [Preset management](#preset-management) section for details.
+Auto loading preset is triggered when a new or different game is started and active. Auto loading will only trigger once per game change. A preset must be tagged as `primary` for specific game before it can be auto loaded. See [Preset Management](#preset-management) section for details.
 
 This option is disabled by default.
 
@@ -483,9 +493,9 @@ Enable `Manually Select Pace Notes File` check box to disable auto-file-name mat
 
 On the left side is calculation panel, which handles `fuel` and `virtual energy` usage calculation and results display.
 
-Fuel value and unit symbol depend on `Fuel Unit` setting from [Units and symbols](#units-and-symbols) config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage. Note, after changed `Fuel Unit` setting, it is required to close and reopen `Fuel calculator` in order to update units info for calculation.
+Fuel value and unit symbol depend on `Fuel Unit` setting from [Units And Symbols](#units-and-symbols) config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage. Note, after changed `Fuel Unit` setting, it is required to close and reopen `Fuel calculator` in order to update units info for calculation.
 
-On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption`, `battery drain`, `battery regen`, `tank capacity` data from [consumption history](#consumption-history) data.
+On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption`, `battery drain`, `battery regen`, `tank capacity` data from [Consumption History](#consumption-history) data.
 Invalid lap time or consumption data is highlighted in red.
 
 Click `Load Live` button to load or update consumption history from live session to history table and automatically fill in latest data to calculator.
@@ -553,7 +563,7 @@ Show average refueling or replenishing per pit stop, and display warning color i
 ## Driver stats viewer
 **Driver stats viewer can be accessed from `Tools` menu in main window.**
 
-Driver stats viewer is used for viewing [Driver stats](#driver-stats). Note, the viewer only allows limited reset or removal, stat value cannot be edited by design. Any changes will take immediate effect after confirmation, changes cannot be undone.
+Driver stats viewer is used for viewing [Driver Stats](#driver-stats). Note, the viewer only allows limited reset or removal, stat value cannot be edited by design. Any changes will take immediate effect after confirmation, changes cannot be undone.
 
 Driver stats are grouped under specific track name, which can be switched from track name selector on the top.
 
@@ -569,15 +579,15 @@ To remove all stats from a specific vehicle, right-click on vehicle name and sel
 
 To reset personal best lap time to default, right-click on personal best lap time and select `Reset Lap Time`.
 
-`Vehicle` column is vehicle classification info, which is determined by `vehicle_classification` option in [Stats module](#stats-module).
+`Vehicle` column is vehicle classification info, which is determined by `vehicle_classification` option in [Stats Module](#stats-module).
 
 `PB` column is personal best lap time. This value can be reset via right-click menu.
 
-`Km` column is total driven distance in kilometers. Note, `odometer_unit` setting from [Units and symbols](#units-and-symbols) affects how this column is displayed.
+`Km` column is total driven distance in kilometers. Note, `odometer_unit` setting from [Units And Symbols](#units-and-symbols) affects how this column is displayed.
 
 `Hours` column is total time spent in driving (only counts when vehicle speed higher than 1 m/s).
 
-`Liter` column is total fuel consumed. Note, `fuel_unit` setting from [Units and symbols](#units-and-symbols) affects how this column is displayed.
+`Liter` column is total fuel consumed. Note, `fuel_unit` setting from [Units And Symbols](#units-and-symbols) affects how this column is displayed.
 
 `Valid` column is total valid laps completed.
 
@@ -597,7 +607,7 @@ Note, race completion and final standings stats are retrieved at the moment when
 ## Vehicle brand editor
 **Vehicle brand editor can be accessed from `Tools` menu in main window.**
 
-Vehicle brand editor is used for editing [Brands preset](#brands-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
+Vehicle brand editor is used for editing [Brands Preset](#brands-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
 `Vehicle name` is full vehicle name that must match in-game vehicle name.
 
@@ -609,7 +619,7 @@ To import vehicle brand data from `Rest API`, click `Import from` menu, and sele
 
 Game must be running in order to import from `Rest API`. Newly imported data will be appended on top of existing data, existing data will not be changed.
 
-If importing fails while game is running, check if `URL Port` option in `RestAPI` module that matches `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) or `RF2` (UserData\player\player.JSON) setting file. See [RestAPI module](#restapi-module) section for details.
+If importing fails while game is running, check if `URL Port` option in `RestAPI` module that matches `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) or `RF2` (UserData\player\player.JSON) setting file. See [RestAPI Module](#restapi-module) section for details.
 
 Alternatively, to import vehicle brand data from vehicle `JSON` file, click `Import from` menu, and select `JSON file`.
 
@@ -639,7 +649,7 @@ To reset all brands setting to default, click `Reset` button; or manually delete
 ## Vehicle class editor
 **Vehicle class editor can be accessed from `Tools` menu in main window.**
 
-Vehicle class editor is used for editing [Classes preset](#classes-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
+Vehicle class editor is used for editing [Classes Preset](#classes-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
 `Class name` column is full vehicle class name that must match in-game vehicle.
 
@@ -659,11 +669,11 @@ To reset all classes setting to default, click `Reset` button; or manually delet
 ## Brake editor
 **Brake editor can be accessed from `Tools` menu in main window.**
 
-Brake editor is used for editing [Brakes preset](#brakes-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
+Brake editor is used for editing [Brakes Preset](#brakes-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
 `Brake name` column is full vehicle class name plus brake name that must match in-game vehicle.
 
-`Failure Thickness (mm)` column is millimeter thickness threshold at brake failure and affects brake wear calculation. See [Brake wear](#brake-wear) widget for details.
+`Failure Thickness (mm)` column is millimeter thickness threshold at brake failure and affects brake wear calculation. See [Brake Wear](#brake-wear) widget for details.
 
 `Heatmap name` column is heatmap style name selector. Click on heatmap selector to open drop down list and select a heatmap style.
 
@@ -679,7 +689,7 @@ To reset all brakes setting to default, click `Reset` button; or manually delete
 ## Tyre compound editor
 **Tyre compound editor can be accessed from `Tools` menu in main window.**
 
-Tyre compound editor is used for editing [Compounds preset](#compounds-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
+Tyre compound editor is used for editing [Compounds Preset](#compounds-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
 `Compound name` column is full vehicle class name plus full tyre compound name that must match in-game vehicle.
 
@@ -701,7 +711,7 @@ To reset all tyre compounds setting to default, click `Reset` button; or manuall
 ## Heatmap editor
 **Heatmap editor can be accessed from `Tools` menu in main window.**
 
-Heatmap editor is used for editing [Heatmap preset](#heatmap-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
+Heatmap editor is used for editing [Heatmap Preset](#heatmap-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
 Each row represents a target temperature and corresponding color. First column is temperature degree value in `Celsius`. Second column is corresponding color (HEX code). Double-click on color to open color dialog.
 
@@ -733,7 +743,7 @@ To restore all heatmap settings back to default, just delete `heatmap.json` pres
 ## Track map viewer
 **Track map viewer can be accessed from `Tools` menu in main window.**
 
-To load a track map, click `Load Map` button. Map file name will be displayed alongside if file is successfully loaded. Note, only track map files (.svg extension) that generated from TinyPedal Mapping Module are supported.
+To load a track map, click `Load Map` button. Map file name will be displayed alongside if file is successfully loaded. Note, only track map files (.svg extension) that generated from TinyPedal [Mapping Module](#mapping-module) are supported.
 
 To customize map display, click `Config` button. Note, some display options may require reload track map file to be updated.
 
@@ -957,7 +967,7 @@ Calculate sectors timing based on all time best sectors and affects [Sectors](#s
 ## Stats module
 **This module records driver stats data.**
 
-Note, while `enable_player_index_override` or `enable_active_state_override` option is enabled in [Shared memory API](#shared-memory-api), driver stats will not be recorded. Stats are only saved when driver returned to garage.
+Note, while `enable_player_index_override` or `enable_active_state_override` option is enabled in [Shared Memory API](#shared-memory-api), driver stats will not be recorded. Stats are only saved when driver returned to garage.
 
     module_stats
 Enable stats module.
@@ -965,7 +975,7 @@ Enable stats module.
     vehicle_classification
 Set one of the three vehicle classifications where stats will be saved.
 
-`Class - Brand` saves corresponding stats under class and brand name. Make sure to use [Vehicle brand editor](#vehicle-brand-editor) to import brand name. If brand name does not exist, only class name will be used instead.
+`Class - Brand` saves corresponding stats under class and brand name. Make sure to use [Vehicle Brand Editor](#vehicle-brand-editor) to import brand name. If brand name does not exist, only class name will be used instead.
 
 `Class` saves corresponding stats under class name only.
 
@@ -1131,7 +1141,7 @@ Note, brake maximum thickness (for percentage wear calculation) is retrieved at 
 
 **Notes to brake failure thickness:**
 
-Brake failure thickness is millimeter thickness threshold at brake failure, which affects brake wear calculation accuracy, and can be customized for specific vehicle class in [Brake editor](#brake-editor).
+Brake failure thickness is millimeter thickness threshold at brake failure, which affects brake wear calculation accuracy, and can be customized for specific vehicle class in [Brake Editor](#brake-editor).
 
 For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, then `effective thickness` is `40 - 25 = 15mm`.
 
@@ -2260,7 +2270,7 @@ Highlight the fastest last lap time within the same class if available.
 Show driver's position standing in class.
 
     show_class
-Show vehicle class categories. Class name and color are fully customizable, see [Vehicle class editor](#vehicle-class-editor) section for details.
+Show vehicle class categories. Class name and color are fully customizable, see [Vehicle Class Editor](#vehicle-class-editor) section for details.
 
     show_random_color_for_unknown_class
 Show random color for unknown class name that is not defined in `classes.json` preset.
@@ -2493,7 +2503,7 @@ Show total remaining session time.
     show_estimated_laps
 Show estimated total remaining laps (from current lap position towards finish line) based on total remaining session time and local player's lap time pace. This value can be used for adjusting absolute refueling.
 
-Note, this is the same value that used for calculating estimated refueling value in Fuel Module. As with estimation, there may be a margin of error of one lap, and may be affected by other variables such as those mentioned in [Relative finish order](#relative-finish-order) widget.
+Note, this is the same value that used for calculating estimated refueling value in Fuel Module. As with estimation, there may be a margin of error of one lap, and may be affected by other variables such as those mentioned in [Relative Finish Order](#relative-finish-order) widget.
 
 
 ## Slip ratio
@@ -2747,7 +2757,7 @@ Show sector line mark.
 Show vehicle standings info on track map. Note, if `enable_multi_class_styling` is enabled, position in class will be displayed for each vehicle class instead.
 
     enable_multi_class_styling
-Show vehicles in multi-class color styles on map instead. Multi-class color can be customized from [Vehicle class editor](#vehicle-class-editor).
+Show vehicles in multi-class color styles on map instead. Multi-class color can be customized from [Vehicle Class Editor](#vehicle-class-editor).
 
 Note, while multi-class styling is enabled, following color styles will not be displayed:
 `vehicle_color_player`, `vehicle_color_leader`, `vehicle_color_same_lap`, `vehicle_color_laps_ahead`, `vehicle_color_laps_behind`.
